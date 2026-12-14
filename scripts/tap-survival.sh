@@ -41,7 +41,7 @@ shot 04-order
 state 04
 
 # in-app back control at the top-left of the order header
-adb shell input tap 36 57
+adb shell input tap 36 90
 sleep 4
 shot 05-after-inapp-back
 state 05
