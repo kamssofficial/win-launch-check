@@ -1,0 +1,125 @@
+# Runs the Chai Katha POS APK on a real Android emulator (ubuntu runners have KVM),
+# screenshots the launch screen with the status bar, taps the in-app back control,
+# then presses system back and records activity + process state at each step.
+name: Android back check
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: APK to install
+        required: true
+        default: https://github.com/kamssofficial/win-launch-check/releases/download/apk-511/4-Chai-Katha-POS-511.apk
+      package:
+        description: Application id
+        required: true
+        default: com.chaikatha.pos
+permissions:
+  contents: write
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Download APK
+        run: |
+          curl -sL -o app.apk "${{ inputs.apk_url }}"
+          ls -l app.apk
+          sha256sum app.apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || echo "NO KVM"
+
+      - name: Run emulator and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            mkdir -p out
+            PKG="${{ inputs.package }}"
+            adb wait-for-device
+            adb shell wm size > out/screen.txt
+            adb shell wm density >> out/screen.txt
+            adb shell getprop ro.build.version.sdk >> out/screen.txt
+            adb install -r app.apk > out/install.txt 2>&1
+            adb shell dumpsys package $PKG | grep -E 'versionCode|versionName' > out/package.txt
+            state() {
+              adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | head -2 > out/$1-resumed.txt
+              adb shell pidof $PKG > out/$1-pid.txt 2>/dev/null || echo "not running" > out/$1-pid.txt
+              adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1 > out/$1-focus.txt
+              cat out/$1-resumed.txt out/$1-pid.txt
+            }
+            tapnode() {
+              B=$(tr '>' '\n' < "$2" | grep -E "$1" | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+              if [ -z "$B" ]; then echo "no match for $1" > out/$3-tap.txt; return 1; fi
+              set -- $(echo "$B" | grep -oE '[0-9]+')
+              X=$(( ($1 + $3) / 2 )); Y=$(( ($2 + $4) / 2 ))
+              echo "matched bounds [$1,$2][$3,$4] -> tap $X $Y" > out/$3-tap.txt
+              adb shell input tap $X $Y
+            }
+            adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > out/launch.txt 2>&1
+            sleep 20
+            adb exec-out screencap -p > out/01-launch.png
+            state 01
+            adb shell uiautomator dump /sdcard/ui1.xml > /dev/null 2>&1
+            adb pull /sdcard/ui1.xml out/ui1.xml > /dev/null 2>&1
+            # open a table tile so there is a page to come back from
+            tapnode 'text="(D[0-9]+|Table[^"]*)"' out/ui1.xml open || tapnode 'content-desc="[^"]*(Table|D[0-9]+)[^"]*"' out/ui1.xml open || echo "no table tile found" > out/open-tap.txt
+            sleep 5
+            adb exec-out screencap -p > out/02-opened.png
+            state 02
+            adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1
+            adb pull /sdcard/ui2.xml out/ui2.xml > /dev/null 2>&1
+            # in-app back control
+            tapnode 'content-desc="[^"]*([Bb]ack|[Nn]avigate up|[Aa]rrow)[^"]*"' out/ui2.xml inappback || tapnode 'text="([Bb]ack|[Nn]avigate up)"' out/ui2.xml inappback || echo "no in-app back control found" > out/inappback-tap.txt
+            sleep 4
+            adb exec-out screencap -p > out/03-after-inapp-back.png
+            state 03
+            # system back
+            adb shell input keyevent KEYCODE_BACK
+            sleep 4
+            adb exec-out screencap -p > out/04-after-system-back.png
+            state 04
+            # second system back
+            adb shell input keyevent KEYCODE_BACK
+            sleep 4
+            adb exec-out screencap -p > out/05-after-second-system-back.png
+            state 05
+            adb shell uiautomator dump /sdcard/ui3.xml > /dev/null 2>&1
+            adb pull /sdcard/ui3.xml out/ui3.xml > /dev/null 2>&1
+            ls -l out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-back-check
+          path: out
+          if-no-files-found: warn
+
+      - name: Publish captures into the repo
+        if: always()
+        run: |
+          set -x
+          DIR="repo/android-run/run-$GITHUB_RUN_NUMBER"
+          mkdir -p "$DIR"
+          cp -v out/* "$DIR"/ 2>/dev/null || true
+          cd repo
+          git config user.name "android-back-check"
+          git config user.email "android-back-check@users.noreply.github.com"
+          git add android-run
+          git commit -m "android captures for run $GITHUB_RUN_NUMBER" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && break
+            sleep 5
+          done
