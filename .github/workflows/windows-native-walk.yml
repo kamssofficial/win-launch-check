@@ -152,6 +152,13 @@ jobs:
           $wr = New-Object W+RECT
           [W]::GetWindowRect($h, [ref]$wr) | Out-Null
           Say "window rect: $($wr.L),$($wr.T) -> $($wr.R),$($wr.B)"
+          [W]::SetWindowPos($h, [IntPtr]::Zero, 0, 0, 1024, 720, 0x0040) | Out-Null
+          Start-Sleep -Seconds 2
+          $wr2 = New-Object W+RECT
+          [W]::GetWindowRect($h, [ref]$wr2) | Out-Null
+          $cr2 = New-Object W+RECT
+          [W]::GetClientRect($h, [ref]$cr2) | Out-Null
+          Say "pinned window: $($wr2.L),$($wr2.T) -> $($wr2.R),$($wr2.B) client $($cr2.R)x$($cr2.B)"
           Start-Sleep -Seconds 6
           Save-Shot $h '01-first-launch'
           Say 'uia tree skipped for the app window: it hangs on Avalonia'
