@@ -1,0 +1,31 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.9.0 product=1.0.9+0474b38f0a75619ba3513f2cb26e7d6828c54118
+app pid 6992
+app window after 1s: title='Chai Katha Counter 1.0.9' class=Avalonia-06c9b6a7-6bbe-4359-9054-7a3979f62290
+desktop: 1024x768
+client area: 1024x720
+window rect: 0,0 -> 1040,759
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 951 151
+tap window 951,151 -> screen 951,151
+action 2 : sleep 3
+action 3 : shot 50-settings
+shot 50-settings (1040 x 720) printwindow=True
+action 4 : tap 235 134
+tap window 235,134 -> screen 235,134
+action 5 : sleep 2
+action 6 : shot 51-printer-list
+shot 51-printer-list (1040 x 720) printwindow=True
+action 7 : tap 235 200
+tap window 235,200 -> screen 235,200
+action 8 : sleep 2
+action 9 : shot 52-after-pick
+shot 52-after-pick (1040 x 720) printwindow=True
+action 10 : tap 86 578
+tap window 86,578 -> screen 86,578
+action 11 : sleep 4
+action 12 : shot 53-test-bill
+shot 53-test-bill (1040 x 720) printwindow=True
+still running: True
