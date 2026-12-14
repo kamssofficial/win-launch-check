@@ -1,0 +1,35 @@
+exe: D:\a\_temp\ChaiKathaCounter-1.0.0-win-x64.exe
+exe version: 1.0.0.0 product: 1.0.0
+started pid 9392
+window appeared after 1s from pid 9392
+launcher exited=False exitcode=running
+app process tree: 9392
+webview2 renderer processes: 0
+all visible top-level windows:
+pid=9392 class=WindowsForms10.Window.8.app.0.1ab8032_r3_ad1 title='Chai Katha Counter'
+pid=9920 class=CASCADIA_HOSTING_WINDOW_CLASS title='C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+pid=6596 class=#32770 title='System Properties'
+pid=1356 class=Progman title='Program Manager'
+listening ports in tree: 
+window title: 'Chai Katha Counter' class=WindowsForms10.Window.8.app.0.1ab8032_r3_ad1 pid=9392
+saved D:\a\_temp\window-6s.png (1024 x 768 at 0,0)
+saved D:\a\_temp\window-18s.png (1024 x 768 at 0,0)
+saved D:\a\_temp\window-30s.png (1024 x 768 at 0,0)
+still running after 30s: True
+uia names (3): Chai Katha Counter | Chai Katha Waiter | Chai Katha Waiter - Web content
+clicked at 506,428 to dismiss the first-run prompt
+saved D:\a\_temp\window-after-prompt.png (1024 x 768 at 0,0)
+size 1024x768: outer 1024x768 client 1008x729
+size 1024x768: PrintWindow ok=True
+size 1024x768: uia hScrollable=False vScrollable=True hViewPercent=100
+size 1280x720: outer 1280x720 client 1028x681
+size 1280x720: PrintWindow ok=True
+size 1280x720: uia hScrollable=False vScrollable=False hViewPercent=100
+size 1366x768: outer 1366x768 client 1028x729
+size 1366x768: PrintWindow ok=True
+size 1366x768: uia hScrollable=False vScrollable=False hViewPercent=100
+size 1920x1080: outer 1920x1080 client 1028x749
+size 1920x1080: PrintWindow ok=True
+size 1920x1080: uia hScrollable=False vScrollable=False hViewPercent=100
+still running after the size sweep: True
+RESULT: window 'Chai Katha Counter' shown by ChaiKathaCounter-1.0.0-win-x64.exe
