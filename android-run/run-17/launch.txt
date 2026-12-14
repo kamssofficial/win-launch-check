@@ -1,0 +1,15 @@
+  bash arg: -p
+  bash arg: com.chaikatha.pos
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.chaikatha.pos, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.chaikatha.pos"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.chaikatha.pos"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=201ms (0ms mobile, 0ms wifi, 201ms not connected)
