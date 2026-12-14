@@ -8,6 +8,10 @@ adb wait-for-device
 adb shell wm size > out/screen.txt 2>&1
 adb shell wm density >> out/screen.txt 2>&1
 adb shell getprop ro.build.version.sdk >> out/screen.txt 2>&1
+# the headless emulator drops off adb when the soft keyboard opens, so keep the IME out of the way
+adb shell settings put secure show_ime_with_hard_keyboard 0 > out/ime.txt 2>&1
+adb shell ime list -s >> out/ime.txt 2>&1
+for ime in $(adb shell ime list -s 2>/dev/null | tr -d '\r'); do adb shell ime disable "$ime" >> out/ime.txt 2>&1; done
 adb install -r app.apk > out/install.txt 2>&1
 adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName' > out/package.txt 2>&1
 
