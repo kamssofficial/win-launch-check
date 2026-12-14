@@ -178,6 +178,7 @@ jobs:
               Say "action $n : $line"
               switch ($cmd) {
                 'shot'    { Start-Sleep -Seconds 2; Save-Shot $h $arg }
+                'shotdesk'{ Start-Sleep -Seconds 1; Save-Desk $arg }
                 'tree'    { Dump-Tree $h $arg }
                 'click'   { Invoke-Name $h $arg; Start-Sleep -Seconds 2 }
                 'clickxy' { $xy = $arg -split '\s+'; Click-XY ([int]$xy[0]) ([int]$xy[1]); Start-Sleep -Seconds 2 }
@@ -196,6 +197,24 @@ jobs:
           $report | Set-Content "$env:RUNNER_TEMP\walk-report.txt"
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
 
+      - name: Collect any PDF the app printed
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $dest = Join-Path $env:RUNNER_TEMP 'printed'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          $roots = @("$env:USERPROFILE\Documents", "$env:USERPROFILE\Desktop", "$env:USERPROFILE\Downloads", $env:RUNNER_TEMP)
+          foreach ($r in $roots) {
+            if ($r -and (Test-Path $r)) {
+              Get-ChildItem $r -Recurse -Filter '*.pdf' -ErrorAction SilentlyContinue | ForEach-Object {
+                "pdf: $($_.FullName) $($_.Length) $($_.LastWriteTime)"
+                Copy-Item $_.FullName $dest -Force -ErrorAction SilentlyContinue
+              }
+            }
+          }
+          Get-ChildItem $dest -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
+
       - name: Upload captures
         if: always()
         uses: actions/upload-artifact@v4
@@ -205,6 +224,7 @@ jobs:
             ${{ runner.temp }}/*.png
             ${{ runner.temp }}/*report.txt
             ${{ runner.temp }}/tree-*.txt
+            ${{ runner.temp }}/printed/*
           if-no-files-found: warn
 
       - name: Publish captures into the repo
@@ -217,6 +237,7 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP/*.png" $dir -ErrorAction SilentlyContinue
           Copy-Item "$env:RUNNER_TEMP/*report.txt" $dir -ErrorAction SilentlyContinue
           Copy-Item "$env:RUNNER_TEMP/tree-*.txt" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/printed/*" $dir -ErrorAction SilentlyContinue
           Get-ChildItem $dir | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
           Set-Location (Join-Path $env:GITHUB_WORKSPACE "repo")
           git config user.name "win-launch-check"
