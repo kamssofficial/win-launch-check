@@ -1,0 +1,1 @@
+/sdcard/05-after-inapp-back.png: 1 file pulled, 0 skipped. 1.4 MB/s (60980 bytes in 0.042s)
