@@ -132,6 +132,7 @@ jobs:
       - name: Launch and walk
         shell: pwsh
         run: |
+          Write-Output "walk step start"
           $ErrorActionPreference = 'Continue'
           Add-Type -AssemblyName System.Drawing, System.Windows.Forms
           $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; public string Cls; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags); [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, int e); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length == 0) return true; var cb = new StringBuilder(256); GetClassName(h, cb, cb.Capacity); res.Add(new WinInfo { H = h, Pid = pid, Title = t, Cls = cb.ToString() }); return true; }, IntPtr.Zero); return res; } }'
@@ -220,7 +221,7 @@ jobs:
           Say "client area: $($cr.R)x$($cr.B)"
           Start-Sleep -Seconds 6
           Save-Shot $h '01-first-launch'
-          Dump-Tree $h 'first-launch'
+          Say 'uia tree skipped for the app window: it hangs on Avalonia'
           Start-Sleep -Seconds 4
           Save-Shot $h '02-first-launch-later'
 
