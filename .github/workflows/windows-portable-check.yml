@@ -74,7 +74,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-          $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; public string Cls; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length == 0) return true; var cb = new StringBuilder(256); GetClassName(h, cb, cb.Capacity); res.Add(new WinInfo { H = h, Pid = pid, Title = t, Cls = cb.ToString() }); return true; }, IntPtr.Zero); return res; } }'
+          $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; public string Cls; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags); [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length == 0) return true; var cb = new StringBuilder(256); GetClassName(h, cb, cb.Capacity); res.Add(new WinInfo { H = h, Pid = pid, Title = t, Cls = cb.ToString() }); return true; }, IntPtr.Zero); return res; } }'
           Add-Type -TypeDefinition $cs
           $report = New-Object System.Collections.Generic.List[string]
           function Say([string]$s) { $report.Add($s); Write-Output $s }
@@ -206,6 +206,65 @@ jobs:
             Say "uia names ($($names.Count)): $(($names | Select-Object -First 150) -join ' | ')"
           } catch { Say "uia failed: $($_.Exception.Message)" }
 
+          # Dismiss the first-run name prompt so the counter screen itself is captured.
+          try {
+            $r = New-Object W+RECT
+            [W]::GetWindowRect($hwnd, [ref]$r) | Out-Null
+            $cx = [int]($r.L + 0.494 * ($r.R - $r.L))
+            $cy = [int]($r.T + 0.557 * ($r.B - $r.T))
+            $m = 'using System; using System.Runtime.InteropServices; public class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, int e); }'
+            Add-Type -TypeDefinition $m
+            [W]::SetForegroundWindow($hwnd) | Out-Null
+            [M]::SetCursorPos($cx, $cy) | Out-Null
+            Start-Sleep -Milliseconds 400
+            [M]::mouse_event(0x0002, 0, 0, 0, 0)
+            Start-Sleep -Milliseconds 150
+            [M]::mouse_event(0x0004, 0, 0, 0, 0)
+            Say "clicked at $cx,$cy to dismiss the first-run prompt"
+          } catch { Say "click failed: $($_.Exception.Message)" }
+          Start-Sleep -Seconds 7
+          Save-WindowShot $hwnd "$env:RUNNER_TEMP\window-after-prompt.png"
+
+          # What the app does at the sizes a counter PC actually runs.
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $sizes = @(
+            @{ w = 1024; h = 768;  tag = '1024x768'  },
+            @{ w = 1280; h = 720;  tag = '1280x720'  },
+            @{ w = 1366; h = 768;  tag = '1366x768'  },
+            @{ w = 1920; h = 1080; tag = '1920x1080' }
+          )
+          foreach ($sz in $sizes) {
+            [W]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, $sz.w, $sz.h, 0x0040) | Out-Null
+            Start-Sleep -Seconds 5
+            $cr = New-Object W+RECT
+            [W]::GetClientRect($hwnd, [ref]$cr) | Out-Null
+            Say "size $($sz.tag): outer $($sz.w)x$($sz.h) client $($cr.R)x$($cr.B)"
+            $b = New-Object System.Drawing.Bitmap ([Math]::Max(1, $sz.w)), ([Math]::Max(1, $sz.h))
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $hdc = $g.GetHdc()
+            $ok = [W]::PrintWindow($hwnd, $hdc, 2)
+            $g.ReleaseHdc($hdc)
+            $g.Dispose()
+            $b.Save("$env:RUNNER_TEMP\window-$($sz.tag).png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $b.Dispose()
+            Say "size $($sz.tag): PrintWindow ok=$ok"
+            try {
+              $ae = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+              $docCond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Document)
+              $doc = $ae.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $docCond)
+              if ($doc) {
+                $sp = $doc.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
+                Say "size $($sz.tag): uia hScrollable=$($sp.Current.HorizontallyScrollable) vScrollable=$($sp.Current.VerticallyScrollable) hViewPercent=$($sp.Current.HorizontalViewSize)"
+              } else {
+                Say "size $($sz.tag): no document element in uia"
+              }
+            } catch { Say "size $($sz.tag): uia scroll read failed: $($_.Exception.Message)" }
+          }
+          [W]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 1024, 768, 0x0040) | Out-Null
+          Start-Sleep -Seconds 2
+          $proc.Refresh()
+          Say "still running after the size sweep: $(-not $proc.HasExited)"
+
           Say "RESULT: window '$($owner.Title)' shown by ${{ inputs.app_exe_name }}"
           $report | Set-Content "$env:RUNNER_TEMP\report.txt"
           Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
@@ -219,6 +278,11 @@ jobs:
             ${{ runner.temp }}/window-6s.png
             ${{ runner.temp }}/window-18s.png
             ${{ runner.temp }}/window-30s.png
+            ${{ runner.temp }}/window-after-prompt.png
+            ${{ runner.temp }}/window-1024x768.png
+            ${{ runner.temp }}/window-1280x720.png
+            ${{ runner.temp }}/window-1366x768.png
+            ${{ runner.temp }}/window-1920x1080.png
             ${{ runner.temp }}/desktop.png
             ${{ runner.temp }}/report.txt
             ${{ runner.temp }}/served-index.html
