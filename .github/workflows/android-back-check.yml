@@ -50,7 +50,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          emulator-options: -no-window -gpu off -noaudio -no-boot-anim -no-snapshot -camera-back none
           script: |
             PKG="${{ inputs.package }}" bash repo/scripts/tap-survival.sh
 
