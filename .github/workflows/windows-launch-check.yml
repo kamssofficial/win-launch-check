@@ -1,0 +1,162 @@
+# Runs a shipped Chai Katha Counter installer on a real Windows machine,
+# launches the installed app, and uploads screenshots of its window plus a
+# text report. Trigger: Actions -> "Windows launch check" -> Run workflow.
+name: Windows launch check
+on:
+  workflow_dispatch:
+    inputs:
+      installer_url:
+        description: Installer to test
+        required: true
+        default: https://github.com/kamssofficial/chai-katha-counter/releases/download/v0.1.17/Chai-Katha-Counter-Setup-0.1.17.exe
+      app_exe_name:
+        description: Installed exe filename to prefer
+        required: false
+        default: Chai Katha Counter.exe
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Download installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $u = "${{ inputs.installer_url }}"
+          $out = Join-Path $env:RUNNER_TEMP 'setup.exe'
+          Invoke-WebRequest -Uri $u -OutFile $out -UseBasicParsing
+          Unblock-File -Path $out
+          $i = Get-Item $out
+          "downloaded: $($i.FullName) $($i.Length) bytes"
+          "sha256: $((Get-FileHash $out -Algorithm SHA256).Hash)"
+
+      - name: Install silently
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Join-Path $env:RUNNER_TEMP 'setup.exe'
+          $p = Start-Process -FilePath $setup -ArgumentList '/S' -PassThru -Wait
+          "installer exit code: $($p.ExitCode)"
+          Start-Sleep -Seconds 5
+          "installed tree:"
+          foreach ($r in @("$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+            if (Test-Path $r) {
+              Get-ChildItem $r -Directory -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -match 'chai|counter' } |
+                Select-Object FullName | Format-Table -AutoSize | Out-String -Width 300 | Write-Output
+            }
+          }
+
+      - name: Launch app and capture
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $cs = 'using System; using System.Runtime.InteropServices; public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } }'
+          Add-Type -TypeDefinition $cs
+          $report = New-Object System.Collections.Generic.List[string]
+          function Say([string]$s) { $report.Add($s); Write-Output $s }
+          function Shot([string]$file) {
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $g.CopyFromScreen($vs.Left, $vs.Top, 0, 0, $b.Size)
+            $b.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $b.Dispose()
+            Say "saved $file"
+          }
+
+          $preferred = "${{ inputs.app_exe_name }}"
+          $roots = @("$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)
+          $all = @()
+          foreach ($r in $roots) { if ($r -and (Test-Path $r)) { $all += @(Get-ChildItem $r -Recurse -Filter *.exe -ErrorAction SilentlyContinue) } }
+          $all = $all | Where-Object { $_.Name -notmatch '(?i)^(unins|uninstall|update|elevate|crashpad)' -and $_.FullName -notmatch '(?i)\\(unins|uninstaller|squirrel|crashpad)' }
+          $exe = $all | Where-Object { $_.Name -eq $preferred } | Select-Object -First 1
+          if (-not $exe) { $exe = $all | Where-Object { $_.Name -match '(?i)chai' -or $_.FullName -match '(?i)chai' } | Select-Object -First 1 }
+          if (-not $exe) { $exe = $all | Sort-Object Length -Descending | Select-Object -First 1 }
+
+          if (-not $exe) {
+            Say "no app exe found after install"
+            $all | Select-Object -First 40 FullName | Format-Table -AutoSize | Out-String -Width 300 | Write-Output
+            Shot "$env:RUNNER_TEMP\desktop.png"
+            $report | Set-Content "$env:RUNNER_TEMP\report.txt"
+            throw "app exe not found after install"
+          }
+
+          Say "exe: $($exe.FullName)"
+          Say "file version: $($exe.VersionInfo.FileVersion) product version: $($exe.VersionInfo.ProductVersion)"
+          $proc = Start-Process -FilePath $exe.FullName -PassThru
+          Say "started pid $($proc.Id)"
+
+          $hwnd = [IntPtr]::Zero
+          $owner = $null
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            $cand = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle })
+            if ($cand.Count -gt 0) {
+              $c = $cand | Where-Object { $_.ProcessName -match '(?i)chai|counter' } | Select-Object -First 1
+              if (-not $c) { $c = $cand | Select-Object -First 1 }
+              $hwnd = $c.MainWindowHandle
+              $owner = $c
+              Say "window appeared after $($i + 1)s"
+              break
+            }
+          }
+          $proc.Refresh()
+          Say "launcher exited=$($proc.HasExited) exitcode=$(if ($proc.HasExited) { $proc.ExitCode } else { 'running' })"
+          Say "processes with a window:"
+          @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | Select-Object Id, ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String -Width 300) | ForEach-Object { Say $_ }
+
+          if ($hwnd -eq [IntPtr]::Zero) {
+            Say "RESULT: no window - the app started but never showed a main window"
+            Shot "$env:RUNNER_TEMP\desktop.png"
+            $report | Set-Content "$env:RUNNER_TEMP\report.txt"
+            throw "no main window: the app produced no window"
+          }
+
+          Say "window title: '$($owner.MainWindowTitle)' pid=$($owner.Id) process=$($owner.ProcessName)"
+          $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          [W]::ShowWindow($hwnd, 9) | Out-Null
+          [W]::SetForegroundWindow($hwnd) | Out-Null
+          [W]::SetWindowPos($hwnd, [IntPtr]::Zero, $vs.Left, $vs.Top, $vs.Width, $vs.Height, 0x0040) | Out-Null
+          Start-Sleep -Seconds 3
+
+          $r = New-Object W+RECT
+          [W]::GetWindowRect($hwnd, [ref]$r) | Out-Null
+          Say "window rect: $($r.L),$($r.T) -> $($r.R),$($r.B)"
+          $l = [Math]::Max([int]$r.L, [int]$vs.Left)
+          $t = [Math]::Max([int]$r.T, [int]$vs.T)
+          $rr = [Math]::Min([int]$r.R, [int]$vs.Right)
+          $bb = [Math]::Min([int]$r.B, [int]$vs.Bottom)
+          $w = [Math]::Max(1, $rr - $l)
+          $h = [Math]::Max(1, $bb - $t)
+          Say "capturing ${w}x${h} at $l,$t"
+
+          function ShotWindow([string]$file) {
+            $b = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $g.CopyFromScreen($l, $t, 0, 0, $b.Size)
+            $b.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $b.Dispose()
+            Say "saved $file"
+          }
+          ShotWindow "$env:RUNNER_TEMP\counter-window.png"
+          Start-Sleep -Seconds 10
+          ShotWindow "$env:RUNNER_TEMP\counter-window-later.png"
+          Shot "$env:RUNNER_TEMP\desktop.png"
+          Say "RESULT: window '$($owner.MainWindowTitle)' from $($exe.Name)"
+          $report | Set-Content "$env:RUNNER_TEMP\report.txt"
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-launch-check
+          path: |
+            ${{ runner.temp }}/counter-window.png
+            ${{ runner.temp }}/counter-window-later.png
+            ${{ runner.temp }}/desktop.png
+            ${{ runner.temp }}/report.txt
+          if-no-files-found: warn
