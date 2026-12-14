@@ -1,0 +1,19 @@
+exe: C:\Users\runneradmin\AppData\Local\Programs\chai-katha-counter\Chai Katha Counter.exe
+file version: 0.1.17 product version: 0.1.17.0
+started pid 6936
+window appeared after 1s
+launcher exited=False exitcode=running
+processes with a window:
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+5136 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+window title: 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent' pid=5136 process=WindowsTerminal
+window rect: 0,0 -> 1024,768
+capturing 1024x768 at 0,0
+saved D:\a\_temp\counter-window.png
+saved D:\a\_temp\counter-window-later.png
+saved D:\a\_temp\desktop.png
+RESULT: window 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent' from Chai Katha Counter.exe
