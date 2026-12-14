@@ -1,0 +1,19 @@
+exe: D:\a\_temp\ChaiKathaCounter-1.0.0-win-x64.exe
+exe version: 1.0.0.0 product: 1.0.0
+started pid 2920
+window appeared after 1s from pid 2920
+launcher exited=False exitcode=running
+app process tree: 2920
+webview2 renderer processes: 0
+all visible top-level windows:
+pid=2920 class=WindowsForms10.Window.8.app.0.1ab8032_r3_ad1 title='Chai Katha Counter'
+pid=4088 class=CASCADIA_HOSTING_WINDOW_CLASS title='C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+pid=884 class=Progman title='Program Manager'
+listening ports in tree: 
+window title: 'Chai Katha Counter' class=WindowsForms10.Window.8.app.0.1ab8032_r3_ad1 pid=2920
+saved D:\a\_temp\window-6s.png (1024 x 768 at 0,0)
+saved D:\a\_temp\window-18s.png (1024 x 768 at 0,0)
+saved D:\a\_temp\window-30s.png (1024 x 768 at 0,0)
+still running after 30s: True
+uia names (3): Chai Katha Counter | Chai Katha Waiter | Chai Katha Waiter - Web content
+RESULT: window 'Chai Katha Counter' shown by ChaiKathaCounter-1.0.0-win-x64.exe
