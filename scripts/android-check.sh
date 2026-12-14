@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Runs inside reactivecircus/android-emulator-runner (host shell, emulator booted).
+# The app is a WebView app, so uiautomator exposes no text nodes: taps are by pixel.
 set -x
 PKG="${PKG:-com.chaikatha.pos}"
 mkdir -p out
 adb wait-for-device
-# normal phone geometry instead of the AVD's 320x640 default
-adb shell wm size 1080x1920
-adb shell wm density 440
-sleep 3
 adb shell wm size > out/screen.txt 2>&1
 adb shell wm density >> out/screen.txt 2>&1
 adb shell getprop ro.build.version.sdk >> out/screen.txt 2>&1
@@ -17,67 +14,57 @@ adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName' > out/packa
 state() {
   adb shell dumpsys activity activities | grep -E 'topResumedActivity' | head -1 > "out/$1-resumed.txt" 2>&1
   if adb shell pidof "$PKG" > "out/$1-pid.txt" 2>&1; then :; else echo "not running" > "out/$1-pid.txt"; fi
-  echo "--- $1 ---"; cat "out/$1-resumed.txt" "out/$1-pid.txt"
+  adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1 > "out/$1-focus.txt" 2>&1
+  echo "--- $1 ---"; cat "out/$1-resumed.txt" "out/$1-pid.txt" "out/$1-focus.txt"
 }
-
-dumpui() {
-  adb shell uiautomator dump "/sdcard/$1.xml" > /dev/null 2>&1
-  adb pull "/sdcard/$1.xml" "out/$1.xml" > /dev/null 2>&1
-  tr '>' '\n' < "out/$1.xml" | grep -oE '(text|content-desc)="[^"]+"' | sort -u | head -40 > "out/$1-labels.txt" 2>&1
-}
-
-tapnode() {
-  # $1 regex, $2 xml, $3 label
-  B=$(tr '>' '\n' < "out/$2.xml" | grep -E "$1" | head -1 | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
-  if [ -z "$B" ]; then echo "no match for $1" > "out/$3-tap.txt"; return 1; fi
-  set -- $(echo "$B" | grep -oE '[0-9]+')
-  X=$(( ($1 + $3) / 2 )); Y=$(( ($2 + $4) / 2 ))
-  echo "bounds [$1,$2][$3,$4] center $X,$Y" > "out/$3-tap.txt"
-  adb shell input tap "$X" "$Y"
-  return 0
+shot() {
+  adb exec-out screencap -p > "out/$1.png" 2> "out/$1-err.txt"
+  echo "shot $1: $(wc -c < "out/$1.png") bytes"
 }
 
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > out/launch.txt 2>&1
 sleep 20
-adb exec-out screencap -p > out/01-launch.png
+shot 01-launch
 state 01
-dumpui ui1
 
-# 1. first-run dialog: type a real name, then save
-tapnode 'class="android.widget.EditText"' ui1 field || true
+# first-run dialog: clear the pre-filled name, type a real one, save
+adb shell input tap 160 300
 sleep 1
 adb shell input keyevent KEYCODE_MOVE_END
-for i in $(seq 1 12); do adb shell input keyevent 67; done
+for i in $(seq 1 14); do adb shell input keyevent 67; done
 adb shell input text 'Ravi'
 sleep 1
-adb exec-out screencap -p > out/02-name-typed.png
-tapnode 'text="[Ss]ave my name"' ui1 save || tapnode 'text="[Ss]ave"' ui1 save || true
-sleep 4
-adb exec-out screencap -p > out/03-tables.png
-state 03
-dumpui ui3
-
-# 2. open a table tile
-tapnode 'text="(D[0-9]+)"' ui3 opentable || tapnode 'text="[0-9]+"' ui3 opentable || true
+shot 02-name-typed
+adb shell input tap 160 370
 sleep 5
-adb exec-out screencap -p > out/04-order.png
-state 04
-dumpui ui4
+shot 03-tables
+state 03
 
-# 3. in-app back control in the order screen header
-tapnode 'content-desc="[^"]*([Bb]ack|[Nn]avigate up|[Aa]rrow)' ui4 inappback || tapnode 'text="([Bb]ack|[Nn]avigate up)"' ui4 inappback || echo "no in-app back control found" > out/inappback-tap.txt
+# open a table tile
+adb shell input tap 160 560
+sleep 6
+shot 04-order
+state 04
+
+# in-app back control in the header (top-left)
+adb shell input tap 36 57
 sleep 4
-adb exec-out screencap -p > out/05-after-inapp-back.png
+shot 05-after-inapp-back
 state 05
 
-# 4. open the table again, then use system back
-tapnode 'text="(D[0-9]+)"' ui3 opentable2 || true
-sleep 5
-adb exec-out screencap -p > out/06-order-again.png
+# open a table again, then system back
+adb shell input tap 160 560
+sleep 6
+shot 06-order-again
 state 06
 adb shell input keyevent KEYCODE_BACK
 sleep 4
-adb exec-out screencap -p > out/07-after-system-back.png
+shot 07-after-system-back
 state 07
-dumpui ui7
+
+# one more system back from the tables screen
+adb shell input keyevent KEYCODE_BACK
+sleep 4
+shot 08-after-second-system-back
+state 08
 ls -l out
