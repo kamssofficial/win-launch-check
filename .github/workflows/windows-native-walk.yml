@@ -101,6 +101,23 @@ jobs:
               }
             }
           }
+          function Tap-XY([int]$x, [int]$y) {
+            $r = New-Object W+RECT
+            [W]::GetWindowRect($h, [ref]$r) | Out-Null
+            $sx = $r.L + $x; $sy = $r.T + $y
+            [W]::SetCursorPos($sx, $sy) | Out-Null
+            Start-Sleep -Milliseconds 250
+            [W]::mouse_event(0x0002,0,0,0,0); Start-Sleep -Milliseconds 90; [W]::mouse_event(0x0004,0,0,0,0)
+            Say "tap window $x,$y -> screen $sx,$sy"
+          }
+          function Wheel-At([int]$x, [int]$y, [int]$d) {
+            $r = New-Object W+RECT
+            [W]::GetWindowRect($h, [ref]$r) | Out-Null
+            [W]::SetCursorPos(($r.L + $x), ($r.T + $y)) | Out-Null
+            Start-Sleep -Milliseconds 200
+            [W]::mouse_event(0x0800,0,0,$d,0)
+            Say "wheelat window $x,$y delta $d"
+          }
           function Click-XY([int]$x, [int]$y) {
             [W]::SetCursorPos($x, $y) | Out-Null
             Start-Sleep -Milliseconds 200
@@ -132,6 +149,9 @@ jobs:
           $cr = New-Object W+RECT
           [W]::GetClientRect($h, [ref]$cr) | Out-Null
           Say "client area: $($cr.R)x$($cr.B)"
+          $wr = New-Object W+RECT
+          [W]::GetWindowRect($h, [ref]$wr) | Out-Null
+          Say "window rect: $($wr.L),$($wr.T) -> $($wr.R),$($wr.B)"
           Start-Sleep -Seconds 6
           Save-Shot $h '01-first-launch'
           Say 'uia tree skipped for the app window: it hangs on Avalonia'
@@ -154,6 +174,8 @@ jobs:
                 'tree'    { Dump-Tree $h $arg }
                 'click'   { Invoke-Name $h $arg; Start-Sleep -Seconds 2 }
                 'clickxy' { $xy = $arg -split '\s+'; Click-XY ([int]$xy[0]) ([int]$xy[1]); Start-Sleep -Seconds 2 }
+                'tap'     { $xy = $arg -split '\s+'; Tap-XY ([int]$xy[0]) ([int]$xy[1]); Start-Sleep -Seconds 2 }
+                'wheelat' { $xy = $arg -split '\s+'; Wheel-At ([int]$xy[0]) ([int]$xy[1]) ([int]$xy[2]); Start-Sleep -Seconds 1 }
                 'type'    { [System.Windows.Forms.SendKeys]::SendWait($arg); Say "typed"; Start-Sleep -Seconds 1 }
                 'key'     { [System.Windows.Forms.SendKeys]::SendWait('{' + $arg.ToUpper() + '}'); Say "key $arg"; Start-Sleep -Seconds 1 }
                 'sleep'   { Start-Sleep -Seconds ([int]$arg) }
