@@ -1,0 +1,1 @@
+/sdcard/04-order.png: 1 file pulled, 0 skipped. 16.0 MB/s (47944 bytes in 0.003s)

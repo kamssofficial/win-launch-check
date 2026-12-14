@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{7ba4459 u0 com.chaikatha.pos/.MainActivity t8}

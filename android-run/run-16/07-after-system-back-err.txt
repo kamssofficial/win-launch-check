@@ -1,0 +1,1 @@
+/sdcard/07-after-system-back.png: 1 file pulled, 0 skipped. 14.2 MB/s (47990 bytes in 0.003s)
