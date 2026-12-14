@@ -1,0 +1,6 @@
+List of devices attached
+emulator-5554	device
+
+Physical size: 320x640
+34
+DISPLAY=:99

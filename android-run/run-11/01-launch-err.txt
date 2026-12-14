@@ -1,0 +1,4 @@
+/sdcard/01-launch.png: 1 file pulled, 0 skipped. 29.5 MB/s (69241 bytes in 0.002s)
+List of devices attached
+emulator-5554	device
+

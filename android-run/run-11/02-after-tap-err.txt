@@ -1,0 +1,4 @@
+/sdcard/02-after-tap.png: 1 file pulled, 0 skipped. 26.1 MB/s (58173 bytes in 0.002s)
+List of devices attached
+emulator-5554	device
+

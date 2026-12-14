@@ -1,0 +1,4 @@
+/sdcard/03-after-enter.png: 1 file pulled, 0 skipped. 27.2 MB/s (60183 bytes in 0.002s)
+List of devices attached
+emulator-5554	device
+
