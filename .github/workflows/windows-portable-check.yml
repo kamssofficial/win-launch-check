@@ -91,7 +91,7 @@ jobs:
               }
               if (-not $added) { break }
             }
-            return $set
+            return @($set | Sort-Object)
           }
 
           function Save-WindowShot([IntPtr]$h, [string]$file) {
@@ -120,11 +120,11 @@ jobs:
 
           $hwnd = [IntPtr]::Zero
           $owner = $null
-          $tree = Get-Tree $proc.Id
+          $tree = @(Get-Tree $proc.Id)
           for ($i = 0; $i -lt 150; $i++) {
             Start-Sleep -Seconds 1
-            $tree = Get-Tree $proc.Id
-            $mine = @([W]::ListWindows() | Where-Object { $tree.Contains([int]$_.Pid) })
+            $tree = @(Get-Tree $proc.Id)
+            $mine = @([W]::ListWindows() | Where-Object { $tree -contains [int]$_.Pid })
             if ($mine.Count -gt 0) {
               $owner = $mine | Sort-Object { $_.Title.Length } -Descending | Select-Object -First 1
               $hwnd = $owner.H
@@ -141,14 +141,14 @@ jobs:
           $proc.Refresh()
           Say "launcher exited=$($proc.HasExited) exitcode=$(if ($proc.HasExited) { $proc.ExitCode } else { 'running' })"
           Say "app process tree: $((($tree) | Sort-Object) -join ',')"
-          $wv = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $tree.Contains([int]$_.ProcessId) -and $_.Name -match 'msedgewebview2' })
+          $wv = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $tree -contains [int]$_.ProcessId -and $_.Name -match 'msedgewebview2' })
           Say "webview2 renderer processes: $($wv.Count)"
           Say "all visible top-level windows:"
           @([W]::ListWindows() | ForEach-Object { "pid=$($_.Pid) class=$($_.Cls) title='$($_.Title)'" }) | ForEach-Object { Say $_ }
 
           $ports = @()
           try {
-            $ports = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $tree.Contains([int]$_.OwningProcess) } | Select-Object -ExpandProperty LocalPort -Unique)
+            $ports = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $tree -contains [int]$_.OwningProcess } | Select-Object -ExpandProperty LocalPort -Unique)
           } catch { }
           Say "listening ports in tree: $($ports -join ',')"
           foreach ($port in $ports) {
