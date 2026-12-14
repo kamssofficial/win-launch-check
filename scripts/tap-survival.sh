@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean launch + back check. 320x640, headless with -gpu off (the only mode that survives input).
+# Launch + back check on 512. 320x640, headless -gpu off.
 set -x
 PKG="${PKG:-com.chaikatha.pos}"
 mkdir -p out
@@ -25,34 +25,31 @@ sleep 20
 shot 01-launch
 state 01
 
-# one tap on the name field, then Enter (saves whatever is in it)
-adb shell input tap 160 300
-sleep 2
-shot 02-after-tap
-adb shell input keyevent KEYCODE_ENTER
-sleep 4
-shot 03-tables
+# open table D5 (the order screen focuses its search field, so the keyboard opens)
+adb shell input tap 160 364
+sleep 5
+shot 02-order
+state 02
+
+# first system back: expected to close the keyboard only
+adb shell input keyevent KEYCODE_BACK
+sleep 3
+shot 03-back-1
 state 03
 
-# open table D5
-adb shell input tap 160 364
-sleep 5
-shot 04-order
-state 04
-
-# in-app back control at the top-left of the order header
-adb shell input tap 36 90
-sleep 4
-shot 05-after-inapp-back
-state 05
-
-# open D5 again, then system back
-adb shell input tap 160 364
-sleep 5
-shot 06-order-again
-state 06
+# second system back: expected to leave the order screen for the tables
 adb shell input keyevent KEYCODE_BACK
 sleep 4
-shot 07-after-system-back
-state 07
+shot 04-back-2
+state 04
+
+# open D5 again, then use the in-app back arrow in the header
+adb shell input tap 160 364
+sleep 5
+shot 05-order-again
+state 05
+adb shell input tap 36 90
+sleep 4
+shot 06-after-inapp-back
+state 06
 ls -l out
