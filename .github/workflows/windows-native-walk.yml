@@ -221,11 +221,12 @@ jobs:
           Set-Location (Join-Path $env:GITHUB_WORKSPACE "repo")
           git config user.name "win-launch-check"
           git config user.email "win-launch-check@users.noreply.github.com"
+          git checkout -B main origin/main 2>&1 | Write-Output
           git add captures
           git commit -m "native review captures ${{ inputs.run_tag }} run $env:GITHUB_RUN_NUMBER" 2>&1 | Write-Output
           for ($try = 1; $try -le 4; $try++) {
             git pull --rebase --autostash 2>&1 | Write-Output
-            git push 2>&1 | Write-Output
+            git push origin main 2>&1 | Write-Output
             if ($LASTEXITCODE -eq 0) { Write-Output "pushed on try $try"; break }
             Start-Sleep -Seconds 3
           }
