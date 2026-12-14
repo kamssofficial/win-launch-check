@@ -1,0 +1,524 @@
+    versionCode=34 minSdk=30 targetSdk=34
+    versionName=14-10541443
+    versionCode=34 minSdk=24 targetSdk=28
+    versionName=14-10093150
+    versionCode=1545868784 minSdk=26 targetSdk=34
+    versionName=19.17.42
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=340818080 minSdk=30 targetSdk=34
+    versionName=frc_340818080
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=301194889 minSdk=23 targetSdk=31
+    versionName=13.17.16.23.x86_64
+    versionCode=300000000 minSdk=30 targetSdk=34
+    versionName=R-initial
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1024 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=33 targetSdk=34
+    versionName=T-initial
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14-10541443
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=186596880 minSdk=34 targetSdk=34
+    versionName=messages.android_20230529_03_RC01_alldpi.x86_64.phone
+    versionCode=30000182 minSdk=31 targetSdk=33
+    versionName=3.0 (496815901)
+    versionCode=34 minSdk=34 targetSdk=30
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=33
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=30 targetSdk=34
+    versionName=14-10541443
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=10000000 minSdk=34 targetSdk=33
+    versionName=1.0.0.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=30 targetSdk=34
+    versionName=14-10541443
+    versionCode=1801 minSdk=34 targetSdk=34
+    versionName=1.8
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=33 targetSdk=34
+    versionName=14-10492546
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0.0
+    versionCode=60137257 minSdk=26 targetSdk=34
+    versionName=14.2.0.618048417
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=20002000 minSdk=34 targetSdk=1000
+    versionName=2.0.002
+    versionCode=1 minSdk=33 targetSdk=34
+    versionName=T-initial
+    versionCode=511 minSdk=22 targetSdk=34
+    versionName=511
+    versionCode=12 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=74001498 minSdk=23 targetSdk=33
+    versionName=7.4 (504317960)
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=10549776 minSdk=34 targetSdk=34
+    versionName=U.0.sysimg.pixel6.530899711
+    versionCode=63844677 minSdk=23 targetSdk=33
+    versionName=2023.04.16.527073575.Release
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=340818080 minSdk=30 targetSdk=34
+    versionName=frc_340818080
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=33 targetSdk=34
+    versionName=14-10368779
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=18409 minSdk=33 targetSdk=34
+    versionName=1.0.release.529494121
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=495937 minSdk=28 targetSdk=33
+    versionName=1.6.521068621 (495937)
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=11348630 minSdk=24 targetSdk=33
+    versionName=100.0.512999549
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=340818080 minSdk=29 targetSdk=33
+    versionName=14-10541443
+    versionCode=10400 minSdk=34 targetSdk=34
+    versionName=1.4
+    versionCode=213191207 minSdk=23 targetSdk=33
+    versionName=2.23.251.0.x86_64.alldpi
+    versionCode=1066937505 minSdk=23 targetSdk=33
+    versionName=11.71.0300
+    versionCode=340724004 minSdk=31 targetSdk=34
+    versionName=2023-07-01 S+
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=170 minSdk=33 targetSdk=33
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=300000000 minSdk=34 targetSdk=34
+    versionName=R-initial
+    versionCode=567263637 minSdk=29 targetSdk=34
+    versionName=113.0.5672.136
+    versionCode=340818080 minSdk=29 targetSdk=34
+    versionName=14-10541443
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14-10541443
+    versionCode=3016392 minSdk=26 targetSdk=34
+    versionName=4.8.17.529259023
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=567263637 minSdk=29 targetSdk=34
+    versionName=113.0.5672.136
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=2 minSdk=34 targetSdk=31
+    versionName=14
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=101 minSdk=34 targetSdk=34
+    versionName=1.1
+    versionCode=210411863 minSdk=26 targetSdk=33
+    versionName=googletts.google-speech-apk_20230123.02_p3.506463867
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1450 minSdk=28 targetSdk=33
+    versionName=100.448391512
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=170000000 minSdk=16 targetSdk=27
+    versionName=nexus_wallpapers_20180605
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=907 minSdk=34 targetSdk=33
+    versionName=14
+    versionCode=34 minSdk=30 targetSdk=34
+    versionName=14-10541443
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=339999900 minSdk=30 targetSdk=34
+    versionName=33 system image
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=0 minSdk=34 targetSdk=34
+    versionName=2021-11
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=30 targetSdk=34
+    versionName=S-initial
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=23 targetSdk=33
+    versionName=14
+    versionCode=4 minSdk=34 targetSdk=34
+    versionName=1.3.0
+    versionCode=47595616 minSdk=23 targetSdk=33
+    versionName=6.29.0.519265844
+    versionCode=2017191822 minSdk=21 targetSdk=33
+    versionName=2023.18.3-530889391-release
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=340818080 minSdk=29 targetSdk=34
+    versionName=14-10541443
+    versionCode=567263637 minSdk=29 targetSdk=34
+    versionName=113.0.5672.136
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=340714004 minSdk=31 targetSdk=34
+    versionName=2023-07-01 S+
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=340713000 minSdk=33 targetSdk=34
+    versionName=2023-07-01 T+
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14-10541443
+    versionCode=6872 minSdk=33 targetSdk=33
+    versionName=0.1.540980218
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1000225866 minSdk=28 targetSdk=34
+    versionName=1.1.0.536057574.sr
+    versionCode=12531830 minSdk=26 targetSdk=34
+    versionName=1.2.531830-stub
+    versionCode=1 minSdk=33 targetSdk=34
+    versionName=T-initial
+    versionCode=34 minSdk=24 targetSdk=28
+    versionName=14-10093150
+    versionCode=1 minSdk=30 targetSdk=34
+    versionName=R-initial
+    versionCode=34 minSdk=30 targetSdk=34
+    versionName=14-10541443
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=200000300 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=15422 minSdk=31 targetSdk=33
+    versionName=T.15.odad-stub.490071836
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=33 targetSdk=34
+    versionName=T-initial
+    versionCode=55452280 minSdk=21 targetSdk=33
+    versionName=5.54.52
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=2 minSdk=34 targetSdk=33
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=300000000 minSdk=30 targetSdk=34
+    versionName=R-initial
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=34 minSdk=34 targetSdk=34
+    versionName=14
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=99078520 minSdk=23 targetSdk=33
+    versionName=12.4.05.482060964-preload-x86_64
+    versionCode=1 minSdk=34 targetSdk=34
+    versionName=1.0
+    versionCode=310952 minSdk=28 targetSdk=33
+    versionName=1.0.510474504
+    versionCode=567263637 minSdk=24 targetSdk=34
+    versionName=113.0.5672.136
+    versionCode=567263637 minSdk=24 targetSdk=34
+    versionName=113.0.5672.136
+    versionCode=567263637 minSdk=24 targetSdk=34
+    versionName=113.0.5672.136
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818060 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340720000 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340724000 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=2 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=28 targetSdkVersion=29 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=29 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340815010 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818060 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340720000 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340724000 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=2 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=28 targetSdkVersion=29 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=29 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340818040 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=33 targetSdkVersion=34 versionCode=340815010 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=340818080 targetSandboxVersion=1
+      enabled=true minSdkVersion=31 targetSdkVersion=34 versionCode=340818082 targetSandboxVersion=1
+      enabled=true minSdkVersion=34 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
