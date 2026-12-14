@@ -59,7 +59,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-          $cs = 'using System; using System.Runtime.InteropServices; public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } }'
+          $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length > 0) res.Add(new WinInfo { H = h, Pid = pid, Title = t }); return true; }, IntPtr.Zero); return res; } }'
           Add-Type -TypeDefinition $cs
           $report = New-Object System.Collections.Generic.List[string]
           function Say([string]$s) { $report.Add($s); Write-Output $s }
@@ -95,24 +95,40 @@ jobs:
           $proc = Start-Process -FilePath $exe.FullName -PassThru
           Say "started pid $($proc.Id)"
 
+          function Get-Tree([int]$rootPid) {
+            $set = New-Object System.Collections.Generic.HashSet[int]
+            [void]$set.Add($rootPid)
+            for ($k = 0; $k -lt 12; $k++) {
+              $added = $false
+              foreach ($p in (Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)) {
+                if ($p.ParentProcessId -and $set.Contains([int]$p.ParentProcessId) -and -not $set.Contains([int]$p.ProcessId)) {
+                  [void]$set.Add([int]$p.ProcessId); $added = $true
+                }
+              }
+              if (-not $added) { break }
+            }
+            return $set
+          }
+
           $hwnd = [IntPtr]::Zero
           $owner = $null
-          for ($i = 0; $i -lt 60; $i++) {
+          $tree = Get-Tree $proc.Id
+          for ($i = 0; $i -lt 90; $i++) {
             Start-Sleep -Seconds 1
-            $cand = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle })
-            if ($cand.Count -gt 0) {
-              $c = $cand | Where-Object { $_.ProcessName -match '(?i)chai|counter' } | Select-Object -First 1
-              if (-not $c) { $c = $cand | Select-Object -First 1 }
-              $hwnd = $c.MainWindowHandle
-              $owner = $c
-              Say "window appeared after $($i + 1)s"
+            $tree = Get-Tree $proc.Id
+            $mine = @([W]::ListWindows() | Where-Object { $tree.Contains([int]$_.Pid) })
+            if ($mine.Count -gt 0) {
+              $owner = $mine | Sort-Object { $_.Title.Length } -Descending | Select-Object -First 1
+              $hwnd = $owner.H
+              Say "window appeared after $($i + 1)s from pid $($owner.Pid)"
               break
             }
           }
           $proc.Refresh()
           Say "launcher exited=$($proc.HasExited) exitcode=$(if ($proc.HasExited) { $proc.ExitCode } else { 'running' })"
-          Say "processes with a window:"
-          @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | Select-Object Id, ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String -Width 300) | ForEach-Object { Say $_ }
+          Say "app process tree: $((($tree) | Sort-Object) -join ',')"
+          Say "all visible top-level windows:"
+          @([W]::ListWindows() | ForEach-Object { "pid=$($_.Pid) title='$($_.Title)'" }) | ForEach-Object { Say $_ }
 
           if ($hwnd -eq [IntPtr]::Zero) {
             Say "RESULT: no window - the app started but never showed a main window"
@@ -121,7 +137,7 @@ jobs:
             throw "no main window: the app produced no window"
           }
 
-          Say "window title: '$($owner.MainWindowTitle)' pid=$($owner.Id) process=$($owner.ProcessName)"
+          Say "window title: '$($owner.Title)' pid=$($owner.Pid)"
           $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
           [W]::ShowWindow($hwnd, 9) | Out-Null
           [W]::SetForegroundWindow($hwnd) | Out-Null
@@ -151,7 +167,7 @@ jobs:
           Start-Sleep -Seconds 10
           ShotWindow "$env:RUNNER_TEMP\counter-window-later.png"
           Shot "$env:RUNNER_TEMP\desktop.png"
-          Say "RESULT: window '$($owner.MainWindowTitle)' from $($exe.Name)"
+          Say "RESULT: window '$($owner.Title)' from $($exe.Name)"
           $report | Set-Content "$env:RUNNER_TEMP\report.txt"
 
       - name: Upload screenshots and report
@@ -181,4 +197,9 @@ jobs:
           git config user.email "win-launch-check@users.noreply.github.com"
           git add captures
           git commit -m "captures for run $env:GITHUB_RUN_NUMBER" 2>&1 | Write-Output
-          git push 2>&1 | Write-Output
+          for ($try = 1; $try -le 4; $try++) {
+            git pull --rebase --autostash 2>&1 | Write-Output
+            git push 2>&1 | Write-Output
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep -Seconds 5
+          }
