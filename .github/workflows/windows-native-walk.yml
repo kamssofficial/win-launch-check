@@ -141,7 +141,7 @@ jobs:
           $actions = "${{ inputs.actions }}"
           if ($actions.Trim().Length -gt 0) {
             $n = 0
-            foreach ($line in ($actions -split "`n")) {
+            foreach ($line in ($actions -split ';')) {
               $line = $line.Trim()
               if ($line.Length -eq 0) { continue }
               $n++
