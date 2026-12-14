@@ -1,0 +1,4 @@
+2640
+List of devices attached
+emulator-5554	device
+

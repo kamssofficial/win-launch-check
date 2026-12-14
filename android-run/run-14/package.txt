@@ -1,0 +1,2 @@
+    versionCode=512 minSdk=22 targetSdk=34
+    versionName=512

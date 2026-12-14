@@ -1,0 +1,1 @@
+/sdcard/02-name-typed.png: 1 file pulled, 0 skipped. 39.7 MB/s (45540 bytes in 0.001s)
