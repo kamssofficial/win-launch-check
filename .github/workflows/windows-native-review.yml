@@ -81,7 +81,7 @@ jobs:
               }
               Walk $ae 0
               $lines | Set-Content "$env:RUNNER_TEMP\tree-$name.txt"
-              Say "tree $name: $($lines.Count) elements"
+              Say "tree ${name}: $($lines.Count) elements"
               $lines | Select-Object -First 120 | ForEach-Object { Write-Output $_ }
             } catch { Say "tree $name failed: $($_.Exception.Message)" }
           }
@@ -157,7 +157,7 @@ jobs:
               }
               Walk $ae 0
               $lines | Set-Content "$env:RUNNER_TEMP\tree-$name.txt"
-              Say "tree $name: $($lines.Count) elements"
+              Say "tree ${name}: $($lines.Count) elements"
               $lines | Select-Object -First 150 | ForEach-Object { Write-Output $_ }
             } catch { Say "tree $name failed: $($_.Exception.Message)" }
           }
