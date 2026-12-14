@@ -1,0 +1,248 @@
+# Runs a single-file Chai Katha Counter exe (no installer) on a real Windows
+# machine, launches it, and uploads screenshots of its window plus a report.
+# Trigger: Actions -> "Windows portable check" -> Run workflow.
+name: Windows portable check
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: Single-file exe to test (not an installer)
+        required: true
+        default: https://github.com/kamssofficial/chai-katha-app/releases/download/v1.0.0/ChaiKathaCounter-1.0.0-win-x64.exe
+      app_exe_name:
+        description: Filename to save the download as
+        required: false
+        default: ChaiKathaCounter-1.0.0-win-x64.exe
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Download exe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "${{ inputs.app_exe_name }}"
+          Invoke-WebRequest -Uri "${{ inputs.app_url }}" -OutFile $out -UseBasicParsing
+          Unblock-File -Path $out
+          $i = Get-Item $out
+          "downloaded: $($i.FullName) $($i.Length) bytes"
+          "sha256: $((Get-FileHash $out -Algorithm SHA256).Hash)"
+          "signature: $((Get-AuthenticodeSignature $out).Status)"
+
+      - name: WebView2 runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $paths = @(
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          )
+          $found = $null
+          foreach ($p in $paths) {
+            if (Test-Path $p) {
+              $v = (Get-ItemProperty $p -ErrorAction SilentlyContinue).pv
+              if ($v) { $found = "$p = $v" }
+            }
+          }
+          if ($found) {
+            "WebView2 runtime present: $found"
+          } else {
+            "WebView2 runtime not found; installing the Evergreen runtime"
+            $bs = Join-Path $env:RUNNER_TEMP 'wv2setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bs -UseBasicParsing
+            $p = Start-Process -FilePath $bs -ArgumentList '/silent','/install' -PassThru -Wait
+            "bootstrapper exit: $($p.ExitCode)"
+            foreach ($q in $paths) {
+              if (Test-Path $q) { $found = "$q = $((Get-ItemProperty $q -ErrorAction SilentlyContinue).pv)" }
+            }
+            "after install: $found"
+          }
+          Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty Name | Out-String | Write-Output
+
+      - name: Launch exe and capture
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; public string Cls; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length == 0) return true; var cb = new StringBuilder(256); GetClassName(h, cb, cb.Capacity); res.Add(new WinInfo { H = h, Pid = pid, Title = t, Cls = cb.ToString() }); return true; }, IntPtr.Zero); return res; } }'
+          Add-Type -TypeDefinition $cs
+          $report = New-Object System.Collections.Generic.List[string]
+          function Say([string]$s) { $report.Add($s); Write-Output $s }
+
+          function Get-Tree([int]$rootPid) {
+            $set = New-Object System.Collections.Generic.HashSet[int]
+            [void]$set.Add($rootPid)
+            for ($k = 0; $k -lt 12; $k++) {
+              $added = $false
+              foreach ($p in (Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)) {
+                if ($p.ParentProcessId -and $set.Contains([int]$p.ParentProcessId) -and -not $set.Contains([int]$p.ProcessId)) {
+                  [void]$set.Add([int]$p.ProcessId); $added = $true
+                }
+              }
+              if (-not $added) { break }
+            }
+            return $set
+          }
+
+          function Save-WindowShot([IntPtr]$h, [string]$file) {
+            $r = New-Object W+RECT
+            [W]::GetWindowRect($h, [ref]$r) | Out-Null
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $l = [Math]::Max([int]$r.L, [int]$vs.Left)
+            $t = [Math]::Max([int]$r.T, [int]$vs.T)
+            $rr = [Math]::Min([int]$r.R, [int]$vs.Right)
+            $bb = [Math]::Min([int]$r.B, [int]$vs.Bottom)
+            $w = [Math]::Max(1, $rr - $l)
+            $hh = [Math]::Max(1, $bb - $t)
+            $b = New-Object System.Drawing.Bitmap $w, $hh
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $g.CopyFromScreen($l, $t, 0, 0, $b.Size)
+            $b.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $b.Dispose()
+            Say "saved $file ($w x $hh at $l,$t)"
+          }
+
+          $exe = Join-Path $env:RUNNER_TEMP "${{ inputs.app_exe_name }}"
+          Say "exe: $exe"
+          Say "exe version: $((Get-Item $exe).VersionInfo.FileVersion) product: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          $proc = Start-Process -FilePath $exe -PassThru
+          Say "started pid $($proc.Id)"
+
+          $hwnd = [IntPtr]::Zero
+          $owner = $null
+          $tree = Get-Tree $proc.Id
+          for ($i = 0; $i -lt 150; $i++) {
+            Start-Sleep -Seconds 1
+            $tree = Get-Tree $proc.Id
+            $mine = @([W]::ListWindows() | Where-Object { $tree.Contains([int]$_.Pid) })
+            if ($mine.Count -gt 0) {
+              $owner = $mine | Sort-Object { $_.Title.Length } -Descending | Select-Object -First 1
+              $hwnd = $owner.H
+              Say "window appeared after $($i + 1)s from pid $($owner.Pid)"
+              break
+            }
+            $proc.Refresh()
+            if ($proc.HasExited) {
+              Say "process exited after $($i + 1)s with code $($proc.ExitCode)"
+              break
+            }
+          }
+
+          $proc.Refresh()
+          Say "launcher exited=$($proc.HasExited) exitcode=$(if ($proc.HasExited) { $proc.ExitCode } else { 'running' })"
+          Say "app process tree: $((($tree) | Sort-Object) -join ',')"
+          $wv = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $tree.Contains([int]$_.ProcessId) -and $_.Name -match 'msedgewebview2' })
+          Say "webview2 renderer processes: $($wv.Count)"
+          Say "all visible top-level windows:"
+          @([W]::ListWindows() | ForEach-Object { "pid=$($_.Pid) class=$($_.Cls) title='$($_.Title)'" }) | ForEach-Object { Say $_ }
+
+          $ports = @()
+          try {
+            $ports = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $tree.Contains([int]$_.OwningProcess) } | Select-Object -ExpandProperty LocalPort -Unique)
+          } catch { }
+          Say "listening ports in tree: $($ports -join ',')"
+          foreach ($port in $ports) {
+            try {
+              $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 10
+              Say "loopback $port status $($resp.StatusCode) length $($resp.Content.Length)"
+              Set-Content -Path "$env:RUNNER_TEMP\served-index.html" -Value $resp.Content
+              Say "served html has ck-counter-home-gate: $($resp.Content -match 'ck-counter-home-gate')"
+              Say "served html has All Tables: $($resp.Content -match 'All Tables')"
+              break
+            } catch { Say "loopback $port failed: $($_.Exception.Message)" }
+          }
+
+          if ($hwnd -eq [IntPtr]::Zero) {
+            Say "RESULT: no window - the exe started but never showed a main window"
+            $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $g.CopyFromScreen($vs.Left, $vs.Top, 0, 0, $b.Size)
+            $b.Save("$env:RUNNER_TEMP\desktop.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $b.Dispose()
+            $report | Set-Content "$env:RUNNER_TEMP\report.txt"
+            throw "no main window: the exe produced no window"
+          }
+
+          Say "window title: '$($owner.Title)' class=$($owner.Cls) pid=$($owner.Pid)"
+          $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          [W]::ShowWindow($hwnd, 9) | Out-Null
+          [W]::SetForegroundWindow($hwnd) | Out-Null
+          [W]::SetWindowPos($hwnd, [IntPtr]::Zero, $vs.Left, $vs.Top, $vs.Width, $vs.Height, 0x0040) | Out-Null
+          Start-Sleep -Seconds 6
+          Save-WindowShot $hwnd "$env:RUNNER_TEMP\window-6s.png"
+          Start-Sleep -Seconds 12
+          Save-WindowShot $hwnd "$env:RUNNER_TEMP\window-18s.png"
+          Start-Sleep -Seconds 12
+          Save-WindowShot $hwnd "$env:RUNNER_TEMP\window-30s.png"
+
+          $proc.Refresh()
+          Say "still running after 30s: $(-not $proc.HasExited)"
+
+          try {
+            Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+            $ae = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+            $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+            $names = New-Object System.Collections.Generic.List[string]
+            function Walk($el, $d) {
+              if ($d -gt 7) { return }
+              if ($names.Count -gt 150) { return }
+              $nm = $el.Current.Name
+              if ($nm) { $names.Add($nm) }
+              $c = $walker.GetFirstChild($el)
+              while ($c -ne $null) { Walk $c ($d + 1); $c = $walker.GetNextSibling($c) }
+            }
+            Walk $ae 0
+            Say "uia names ($($names.Count)): $(($names | Select-Object -First 150) -join ' | ')"
+          } catch { Say "uia failed: $($_.Exception.Message)" }
+
+          Say "RESULT: window '$($owner.Title)' shown by ${{ inputs.app_exe_name }}"
+          $report | Set-Content "$env:RUNNER_TEMP\report.txt"
+          Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable-check
+          path: |
+            ${{ runner.temp }}/window-6s.png
+            ${{ runner.temp }}/window-18s.png
+            ${{ runner.temp }}/window-30s.png
+            ${{ runner.temp }}/desktop.png
+            ${{ runner.temp }}/report.txt
+            ${{ runner.temp }}/served-index.html
+          if-no-files-found: warn
+
+      - name: Publish captures into the repo
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $dir = Join-Path $env:GITHUB_WORKSPACE "repo/captures/win-portable-$env:GITHUB_RUN_NUMBER"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/*.png" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/report.txt" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/served-index.html" $dir -ErrorAction SilentlyContinue
+          Get-ChildItem $dir | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE "repo")
+          git config user.name "win-launch-check"
+          git config user.email "win-launch-check@users.noreply.github.com"
+          git add captures
+          git commit -m "windows portable captures for run $env:GITHUB_RUN_NUMBER" 2>&1 | Write-Output
+          for ($try = 1; $try -le 4; $try++) {
+            git pull --rebase --autostash 2>&1 | Write-Output
+            git push 2>&1 | Write-Output
+            if ($LASTEXITCODE -eq 0) { Write-Output "pushed on try $try"; break }
+            Start-Sleep -Seconds 3
+          }
