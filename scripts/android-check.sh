@@ -18,7 +18,13 @@ state() {
   echo "--- $1 ---"; cat "out/$1-resumed.txt" "out/$1-pid.txt" "out/$1-focus.txt"
 }
 shot() {
-  adb exec-out screencap -p > "out/$1.png" 2> "out/$1-err.txt"
+  for try in 1 2 3; do
+    adb shell screencap -p "/sdcard/$1.png" >> "out/$1-err.txt" 2>&1
+    adb pull "/sdcard/$1.png" "out/$1.png" >> "out/$1-err.txt" 2>&1
+    if [ -s "out/$1.png" ]; then break; fi
+    sleep 2
+  done
+  adb devices >> "out/$1-err.txt" 2>&1
   echo "shot $1: $(wc -c < "out/$1.png") bytes"
 }
 
