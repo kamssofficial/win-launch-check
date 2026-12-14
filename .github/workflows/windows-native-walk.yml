@@ -1,0 +1,202 @@
+# Walks the native Chai Katha counter from its portable build on a real Windows
+# machine and commits the captures. Trigger: Actions -> "Windows native walk".
+name: Windows native walk
+on:
+  workflow_dispatch:
+    inputs:
+      zip_url:
+        description: Portable zip to unpack and run
+        required: true
+        default: https://github.com/kamssofficial/chai-katha-counter-native/releases/download/v1.0.1/ChaiKathaCounter-1.0.1-portable.zip
+      run_tag:
+        description: Short tag for the captures folder
+        required: true
+        default: walk-1
+      actions:
+        description: One action per line (shot NAME, clickxy X Y, type TEXT, key ENTER, sleep N, wheel X Y DELTA)
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Download and unpack
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'app.zip'
+          Invoke-WebRequest -Uri "${{ inputs.zip_url }}" -OutFile $zip -UseBasicParsing
+          "zip: $((Get-Item $zip).Length) bytes"
+          $dir = Join-Path $env:RUNNER_TEMP 'app'
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          "unpacked to $dir"
+          Get-ChildItem $dir -Recurse -File | Select-Object -First 40 | ForEach-Object { "  $($_.FullName.Replace($dir,'')) | $($_.Length)" }
+          $exe = @(Get-ChildItem $dir -Recurse -Filter '*.exe' | Where-Object { $_.Name -notmatch '(?i)^(unins|uninstall)' }) | Select-Object -First 1
+          if ($exe) { "exe: $($exe.FullName) file=$($exe.VersionInfo.FileVersion) product=$($exe.VersionInfo.ProductVersion)" } else { "no exe in the zip" }
+
+      - name: Launch and walk
+        shell: pwsh
+        run: |
+          Write-Output "walk step start"
+          $ErrorActionPreference = 'Continue'
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $cs = 'using System; using System.Collections.Generic; using System.Text; using System.Runtime.InteropServices; public class WinInfo { public IntPtr H; public uint Pid; public string Title; public string Cls; } public class W { public delegate bool EnumProc(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr h); [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags); [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags); [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, int e); [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L,T,R,B; } public static List<WinInfo> ListWindows() { var res = new List<WinInfo>(); EnumWindows((h, l) => { if (!IsWindowVisible(h)) return true; uint pid; GetWindowThreadProcessId(h, out pid); int len = GetWindowTextLength(h); if (len <= 0) return true; var sb = new StringBuilder(len + 2); GetWindowText(h, sb, sb.Capacity); var t = sb.ToString(); if (t.Length == 0) return true; var cb = new StringBuilder(256); GetClassName(h, cb, cb.Capacity); res.Add(new WinInfo { H = h, Pid = pid, Title = t, Cls = cb.ToString() }); return true; }, IntPtr.Zero); return res; } }'
+          Add-Type -TypeDefinition $cs
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $report = New-Object System.Collections.Generic.List[string]
+          function Say([string]$s) { $report.Add($s); Write-Output $s }
+          function Save-Shot([IntPtr]$h, [string]$name) {
+            $r = New-Object W+RECT
+            [W]::GetWindowRect($h, [ref]$r) | Out-Null
+            $w = [Math]::Max(1, $r.R - $r.L); $hh = [Math]::Max(1, $r.B - $r.T)
+            $b = New-Object System.Drawing.Bitmap $w, $hh
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $hdc = $g.GetHdc(); $ok = [W]::PrintWindow($h, $hdc, 2); $g.ReleaseHdc($hdc); $g.Dispose()
+            $b.Save("$env:RUNNER_TEMP\$name.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $b.Dispose()
+            Say "shot $name ($w x $hh) printwindow=$ok"
+          }
+          function Dump-Tree([IntPtr]$h, [string]$name) {
+            try {
+              $ae = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+              $walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
+              $lines = New-Object System.Collections.Generic.List[string]
+              function Walk($el, $d) {
+                if ($d -gt 12) { return }
+                if ($lines.Count -gt 500) { return }
+                $c = $el.Current
+                $b = $c.BoundingRectangle
+                $lines.Add(("  " * $d) + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | name="' + $c.Name + '" | id="' + $c.AutomationId + '" | rect=' + [int]$b.X + ',' + [int]$b.Y + ',' + [int]$b.Width + 'x' + [int]$b.Height + ' | enabled=' + $c.IsEnabled)
+                $ch = $walker.GetFirstChild($el)
+                while ($ch -ne $null) { Walk $ch ($d + 1); $ch = $walker.GetNextSibling($ch) }
+              }
+              Walk $ae 0
+              $lines | Set-Content "$env:RUNNER_TEMP\tree-$name.txt"
+              Say "tree ${name}: $($lines.Count) elements"
+              $lines | Select-Object -First 150 | ForEach-Object { Write-Output $_ }
+            } catch { Say "tree $name failed: $($_.Exception.Message)" }
+          }
+          function Find-Element([IntPtr]$h, [string]$name) {
+            $ae = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+            $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+            return $ae.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+          }
+          function Invoke-Name([IntPtr]$h, [string]$name) {
+            $el = Find-Element $h $name
+            if (-not $el) { Say "click '$name': not found"; return }
+            try { $el.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Say "click '$name': invoked" }
+            catch {
+              try { $el.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Say "click '$name': selected" }
+              catch {
+                try { $r = $el.Current.BoundingRectangle; $cx = [int]($r.X + $r.Width / 2); $cy = [int]($r.Y + $r.Height / 2); [W]::SetCursorPos($cx, $cy) | Out-Null; Start-Sleep -Milliseconds 200; [W]::mouse_event(0x0002,0,0,0,0); Start-Sleep -Milliseconds 80; [W]::mouse_event(0x0004,0,0,0,0); Say "click '$name': mouse at $cx,$cy" }
+                catch { Say "click '$name': not clickable" }
+              }
+            }
+          }
+          function Click-XY([int]$x, [int]$y) {
+            [W]::SetCursorPos($x, $y) | Out-Null
+            Start-Sleep -Milliseconds 200
+            [W]::mouse_event(0x0002,0,0,0,0); Start-Sleep -Milliseconds 80; [W]::mouse_event(0x0004,0,0,0,0)
+            Say "clickxy $x,$y"
+          }
+
+          $exe = @(Get-ChildItem "$env:RUNNER_TEMP\app" -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '(?i)chai|counter' -and $_.Name -notmatch '(?i)^(unins|uninstall)' }) | Select-Object -First 1
+          if (-not $exe) { $exe = @(Get-ChildItem $env:ProgramFiles -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '(?i)chai|counter' -and $_.Name -notmatch '(?i)^(unins|uninstall)' }) | Select-Object -First 1 }
+          if (-not $exe) { Say 'no installed exe found'; $report | Set-Content "$env:RUNNER_TEMP\walk-report.txt"; throw 'no exe' }
+          Say "launching: $($exe.FullName) file=$($exe.VersionInfo.FileVersion) product=$($exe.VersionInfo.ProductVersion)"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          Say "app pid $($p.Id)"
+          $h = [IntPtr]::Zero
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            $w = @([W]::ListWindows() | Where-Object { $_.Pid -eq $p.Id })
+            if ($w.Count -gt 0) { $h = $w[0].H; Say "app window after $($i+1)s: title='$($w[0].Title)' class=$($w[0].Cls)"; break }
+            $p.Refresh(); if ($p.HasExited) { Say "app exited early code $($p.ExitCode)"; break }
+          }
+          if ($h -eq [IntPtr]::Zero) {
+            Say 'no app window on the launched pid; all visible windows:'
+            @([W]::ListWindows() | ForEach-Object { "pid=$($_.Pid) class=$($_.Cls) title='$($_.Title)'" }) | ForEach-Object { Say $_ }
+            $report | Set-Content "$env:RUNNER_TEMP\walk-report.txt"
+            throw 'no window'
+          }
+          $scr = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Say "desktop: $($scr.Width)x$($scr.Height)"
+          $cr = New-Object W+RECT
+          [W]::GetClientRect($h, [ref]$cr) | Out-Null
+          Say "client area: $($cr.R)x$($cr.B)"
+          Start-Sleep -Seconds 6
+          Save-Shot $h '01-first-launch'
+          Say 'uia tree skipped for the app window: it hangs on Avalonia'
+          Start-Sleep -Seconds 4
+          Save-Shot $h '02-first-launch-later'
+
+          $actions = "${{ inputs.actions }}"
+          if ($actions.Trim().Length -gt 0) {
+            $n = 0
+            foreach ($line in ($actions -split "`n")) {
+              $line = $line.Trim()
+              if ($line.Length -eq 0) { continue }
+              $n++
+              $parts = $line -split '\s+', 2
+              $cmd = $parts[0].ToLower()
+              $arg = if ($parts.Count -gt 1) { $parts[1].Trim('"') } else { '' }
+              Say "action $n : $line"
+              switch ($cmd) {
+                'shot'    { Start-Sleep -Seconds 2; Save-Shot $h $arg }
+                'tree'    { Dump-Tree $h $arg }
+                'click'   { Invoke-Name $h $arg; Start-Sleep -Seconds 2 }
+                'clickxy' { $xy = $arg -split '\s+'; Click-XY ([int]$xy[0]) ([int]$xy[1]); Start-Sleep -Seconds 2 }
+                'type'    { [System.Windows.Forms.SendKeys]::SendWait($arg); Say "typed"; Start-Sleep -Seconds 1 }
+                'key'     { [System.Windows.Forms.SendKeys]::SendWait('{' + $arg.ToUpper() + '}'); Say "key $arg"; Start-Sleep -Seconds 1 }
+                'sleep'   { Start-Sleep -Seconds ([int]$arg) }
+                'wheel'   { $xy = $arg -split '\s+'; [W]::SetCursorPos([int]$xy[0],[int]$xy[1]) | Out-Null; [W]::mouse_event(0x0800,0,0,[int]$xy[2],0); Say "wheel $arg"; Start-Sleep -Seconds 1 }
+                default   { Say "unknown action: $line" }
+              }
+            }
+          }
+          $p.Refresh()
+          Say "still running: $(-not $p.HasExited)"
+          $report | Set-Content "$env:RUNNER_TEMP\walk-report.txt"
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+
+      - name: Upload captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-walk
+          path: |
+            ${{ runner.temp }}/*.png
+            ${{ runner.temp }}/*report.txt
+            ${{ runner.temp }}/tree-*.txt
+          if-no-files-found: warn
+
+      - name: Publish captures into the repo
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $dir = Join-Path $env:GITHUB_WORKSPACE "repo/captures/${{ inputs.run_tag }}-r$env:GITHUB_RUN_NUMBER"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/*.png" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/*report.txt" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/tree-*.txt" $dir -ErrorAction SilentlyContinue
+          Get-ChildItem $dir | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE "repo")
+          git config user.name "win-launch-check"
+          git config user.email "win-launch-check@users.noreply.github.com"
+          git add captures
+          git commit -m "native review captures ${{ inputs.run_tag }} run $env:GITHUB_RUN_NUMBER" 2>&1 | Write-Output
+          for ($try = 1; $try -le 4; $try++) {
+            git pull --rebase --autostash 2>&1 | Write-Output
+            git push 2>&1 | Write-Output
+            if ($LASTEXITCODE -eq 0) { Write-Output "pushed on try $try"; break }
+            Start-Sleep -Seconds 3
+          }
