@@ -1,0 +1,1 @@
+/sdcard/03-tables.png: 1 file pulled, 0 skipped. 41.9 MB/s (48799 bytes in 0.001s)
