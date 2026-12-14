@@ -1,0 +1,15 @@
+Window | name="Setup - Chai Katha Counter version 1.0.1" | id="" | rect=206,124,612x471 | enabled=True
+  Pane | name="" | id="197136" | rect=214,155,596x386 | enabled=True
+    Pane | name="" | id="262408" | rect=214,155,596x386 | enabled=True
+      Pane | name="" | id="66096" | rect=214,155,596x58 | enabled=True
+        Pane | name="Select Destination Location" | id="66128" | rect=238,163,504x16 | enabled=True
+        Pane | name="Where should Chai Katha Counter be installed?" | id="66126" | rect=254,181,488x31 | enabled=True
+      Pane | name="" | id="197140" | rect=254,227,516x309 | enabled=True
+        Pane | name="" | id="66078" | rect=254,227,516x309 | enabled=True
+          Pane | name="Setup will install Chai Katha Counter into the following folder." | id="66124" | rect=298,235,472x16 | enabled=True
+          Pane | name="To continue, click Next. If you would like to select a different folder, click Browse." | id="66122" | rect=254,271,516x16 | enabled=True
+          Pane | name="C:\Users\runneradmin\AppData\Local\Programs\ChaiKathaCounter" | id="66108" | rect=254,297,431x23 | enabled=True
+          Pane | name="Browse..." | id="66106" | rect=695,296,75x23 | enabled=True
+          Pane | name="At least 52.0 MB of free disk space is required." | id="66104" | rect=254,513,516x16 | enabled=True
+  Pane | name="Next" | id="66102" | rect=640,554,75x23 | enabled=True
+  Pane | name="Cancel" | id="66100" | rect=725,554,75x23 | enabled=True
