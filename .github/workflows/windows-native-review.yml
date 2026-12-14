@@ -104,22 +104,36 @@ jobs:
             $any = @([W]::ListWindows() | Where-Object { $_.Title -match '(?i)setup|install|chai' })
             if ($any.Count -gt 0) { Save-Shot $any[0].H 'installer-window'; Dump-Tree $any[0].H 'installer' }
           }
-          # Close the wizard so the silent install is not blocked by Inno Setup's single-instance lock.
-          @([W]::ListWindows() | Where-Object { $_.Title -match '(?i)^Setup' }) | ForEach-Object { Stop-Process -Id $_.Pid -Force -ErrorAction SilentlyContinue; Say "closed wizard pid $($_.Pid) title '$($_.Title)'" }
-          Get-Process -Name 'setup' -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue; Say "closed setup pid $($_.Id)" }
-          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
-          Start-Sleep -Seconds 4
-
-          # 2. Silent install, then where did it land.
-          $log = Join-Path $env:RUNNER_TEMP 'inno-install.log'
-          $q = Start-Process -FilePath $setup -ArgumentList '/S', "/LOG=$log" -PassThru
-          try { Wait-Process -Id $q.Id -Timeout 180 -ErrorAction Stop; $q.Refresh(); Say "silent install exit: $($q.ExitCode)" } catch { Say "silent install still running after 180s" }
-          if (Test-Path $log) {
-            Say '--- inno log, filtered ---'
-            Get-Content $log -ErrorAction SilentlyContinue | Where-Object { $_ -match '(?i)install mode|destination|setup version|installation process|need admin|privilege' } | Select-Object -First 25 | ForEach-Object { Say $_ }
-            Copy-Item $log (Join-Path $env:RUNNER_TEMP 'inno-install.log') -Force -ErrorAction SilentlyContinue
+          # Click through the wizard: Next to the folder page, then Install, then Finish.
+          function Click-Btn([string]$name) {
+            try {
+              $ae = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+              $el = $ae.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              if (-not $el) { Say "button '$name' not present"; return $false }
+              $r = $el.Current.BoundingRectangle
+              $cx = [int]($r.X + $r.Width / 2); $cy = [int]($r.Y + $r.Height / 2)
+              [W]::SetCursorPos($cx, $cy) | Out-Null
+              Start-Sleep -Milliseconds 250
+              [W]::mouse_event(0x0002,0,0,0,0); Start-Sleep -Milliseconds 90; [W]::mouse_event(0x0004,0,0,0,0)
+              Say "clicked '$name' at $cx,$cy"
+              return $true
+            } catch { Say "click '$name' failed: $($_.Exception.Message)"; return $false }
           }
-          Start-Sleep -Seconds 5
+          if ($h -ne [IntPtr]::Zero) {
+            $k = 0
+            foreach ($step in @('Next','Next','Next','Install','Finish')) {
+              $k++
+              Start-Sleep -Seconds 3
+              $ok = Click-Btn $step
+              if (-not $ok) { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Say "sent ENTER instead of '$step'" }
+              Start-Sleep -Seconds 2
+              $wiz = @([W]::ListWindows() | Where-Object { $_.Title -match '(?i)^Setup' })
+              if ($wiz.Count -gt 0) { Save-Shot $wiz[0].H "installer-step-$k" } else { Say "wizard closed after step $k" }
+            }
+            Start-Sleep -Seconds 5
+            Get-Process -Name 'setup' -ErrorAction SilentlyContinue | ForEach-Object { Say "setup still running pid $($_.Id)"; Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+          }
           $found = @()
           foreach ($r in @("$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA")) {
             if ($r -and (Test-Path $r)) { $found += @(Get-ChildItem $r -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '(?i)chai|counter' -and $_.Name -notmatch '(?i)^(unins|uninstall)' }) }
