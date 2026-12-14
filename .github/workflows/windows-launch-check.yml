@@ -14,12 +14,17 @@ on:
         required: false
         default: Chai Katha Counter.exe
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
       - name: Download installer
         shell: pwsh
         run: |
@@ -160,3 +165,20 @@ jobs:
             ${{ runner.temp }}/desktop.png
             ${{ runner.temp }}/report.txt
           if-no-files-found: warn
+
+      - name: Publish captures into the repo
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $dir = Join-Path $env:GITHUB_WORKSPACE "repo/captures/run-$env:GITHUB_RUN_NUMBER"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/*.png" $dir -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP/report.txt" $dir -ErrorAction SilentlyContinue
+          Get-ChildItem $dir | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE "repo")
+          git config user.name "win-launch-check"
+          git config user.email "win-launch-check@users.noreply.github.com"
+          git add captures
+          git commit -m "captures for run $env:GITHUB_RUN_NUMBER" 2>&1 | Write-Output
+          git push 2>&1 | Write-Output
