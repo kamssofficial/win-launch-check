@@ -104,12 +104,21 @@ jobs:
             $any = @([W]::ListWindows() | Where-Object { $_.Title -match '(?i)setup|install|chai' })
             if ($any.Count -gt 0) { Save-Shot $any[0].H 'installer-window'; Dump-Tree $any[0].H 'installer' }
           }
+          # Close the wizard so the silent install is not blocked by Inno Setup's single-instance lock.
+          @([W]::ListWindows() | Where-Object { $_.Title -match '(?i)^Setup' }) | ForEach-Object { Stop-Process -Id $_.Pid -Force -ErrorAction SilentlyContinue; Say "closed wizard pid $($_.Pid) title '$($_.Title)'" }
+          Get-Process -Name 'setup' -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue; Say "closed setup pid $($_.Id)" }
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
-          Start-Sleep -Seconds 2
+          Start-Sleep -Seconds 4
 
           # 2. Silent install, then where did it land.
-          $q = Start-Process -FilePath $setup -ArgumentList '/S' -PassThru
-          try { Wait-Process -Id $q.Id -Timeout 240 -ErrorAction Stop; $q.Refresh(); Say "silent install exit: $($q.ExitCode)" } catch { Say "silent install still running after 240s" }
+          $log = Join-Path $env:RUNNER_TEMP 'inno-install.log'
+          $q = Start-Process -FilePath $setup -ArgumentList '/S', "/LOG=$log" -PassThru
+          try { Wait-Process -Id $q.Id -Timeout 180 -ErrorAction Stop; $q.Refresh(); Say "silent install exit: $($q.ExitCode)" } catch { Say "silent install still running after 180s" }
+          if (Test-Path $log) {
+            Say '--- inno log, filtered ---'
+            Get-Content $log -ErrorAction SilentlyContinue | Where-Object { $_ -match '(?i)install mode|destination|setup version|installation process|need admin|privilege' } | Select-Object -First 25 | ForEach-Object { Say $_ }
+            Copy-Item $log (Join-Path $env:RUNNER_TEMP 'inno-install.log') -Force -ErrorAction SilentlyContinue
+          }
           Start-Sleep -Seconds 5
           $found = @()
           foreach ($r in @("$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA")) {
