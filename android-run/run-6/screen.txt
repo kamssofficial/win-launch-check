@@ -1,0 +1,3 @@
+Physical size: 320x640
+Physical density: 160
+34

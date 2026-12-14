@@ -1,0 +1,1 @@
+  mCurrentFocus=Window{5e94b98 u0 com.chaikatha.pos/com.chaikatha.pos.MainActivity}
