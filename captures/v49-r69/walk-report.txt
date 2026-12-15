@@ -1,0 +1,148 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.49.0 product=1.0.49+88f7bf893de3d87ce6fdffd1f3d2c1ce373acbbb
+app pid 5684
+app window after 3s: title='Chai Katha Counter 1.0.49' class=Avalonia-8899b8ed-08c9-4b23-91ec-03dea193b962
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot b1-start
+shot b1-start (1040 x 720) printwindow=True
+action 2 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 3 : sleep 14
+action 4 : shot b2-order-d1
+shot b2-order-d1 (1040 x 720) printwindow=True
+action 5 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 6 : sleep 2
+action 7 : type Double Cheese
+typed
+action 8 : sleep 3
+action 9 : key ENTER
+key ENTER
+action 10 : sleep 5
+action 11 : shot b3-cart-d1
+shot b3-cart-d1 (1040 x 720) printwindow=True
+action 12 : tap 935 444
+tap window 935,444 -> screen 935,444
+action 13 : sleep 2
+action 14 : key HOME
+key HOME
+action 15 : sleep 1
+action 16 : key BACKSPACE
+key BACKSPACE
+action 17 : sleep 1
+action 18 : type 100
+typed
+action 19 : sleep 3
+action 20 : shot b4-discount-d1
+shot b4-discount-d1 (1040 x 720) printwindow=True
+action 21 : key F1
+key F1
+action 22 : sleep 10
+action 23 : shot b5-floor-after-save
+shot b5-floor-after-save (1040 x 720) printwindow=True
+action 24 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 25 : sleep 14
+action 26 : shot b6-reopen-d1
+shot b6-reopen-d1 (1040 x 720) printwindow=True
+action 27 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 28 : sleep 10
+action 29 : tap 275 270
+tap window 275,270 -> screen 275,270
+action 30 : sleep 14
+action 31 : shot b7-order-d2
+shot b7-order-d2 (1040 x 720) printwindow=True
+action 32 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 33 : sleep 2
+action 34 : type Double Cheese
+typed
+action 35 : sleep 3
+action 36 : key ENTER
+key ENTER
+action 37 : sleep 5
+action 38 : tap 935 444
+tap window 935,444 -> screen 935,444
+action 39 : sleep 2
+action 40 : key HOME
+key HOME
+action 41 : sleep 1
+action 42 : key BACKSPACE
+key BACKSPACE
+action 43 : sleep 1
+action 44 : type 100
+typed
+action 45 : sleep 3
+action 46 : shot b8-discount-d2
+shot b8-discount-d2 (1040 x 720) printwindow=True
+action 47 : tap 615 400
+tap window 615,400 -> screen 615,400
+action 48 : sleep 2
+action 49 : shot b9-blurred
+shot b9-blurred (1040 x 720) printwindow=True
+action 50 : key F1
+key F1
+action 51 : sleep 10
+action 52 : shot b10-floor-after-save-d2
+shot b10-floor-after-save-d2 (1040 x 720) printwindow=True
+action 53 : tap 275 270
+tap window 275,270 -> screen 275,270
+action 54 : sleep 14
+action 55 : shot b11-reopen-d2
+shot b11-reopen-d2 (1040 x 720) printwindow=True
+action 56 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 57 : sleep 10
+action 58 : tap 880 71
+tap window 880,71 -> screen 880,71
+action 59 : sleep 25
+action 60 : shot b12-settings
+shot b12-settings (1040 x 720) printwindow=True
+action 61 : tap 236 207
+tap window 236,207 -> screen 236,207
+action 62 : sleep 3
+action 63 : shot b13-combo
+shot b13-combo (1040 x 720) printwindow=True
+action 64 : key DOWN
+key DOWN
+action 65 : sleep 2
+action 66 : key ENTER
+key ENTER
+action 67 : sleep 4
+action 68 : shot b14-bill-set
+shot b14-bill-set (1040 x 720) printwindow=True
+action 69 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 70 : sleep 12
+action 71 : shot b15-floor-banner
+shot b15-floor-banner (1040 x 720) printwindow=True
+action 72 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 73 : sleep 14
+action 74 : shot b16-order-print1
+shot b16-order-print1 (1040 x 720) printwindow=True
+action 75 : key F8
+key F8
+action 76 : sleep 8
+action 77 : shot b17-print1
+shot b17-print1 (1040 x 720) printwindow=True
+action 78 : sleep 8
+action 79 : shot b18-print1-later
+shot b18-print1-later (1040 x 720) printwindow=True
+action 80 : key F8
+key F8
+action 81 : sleep 8
+action 82 : shot b19-print2
+shot b19-print2 (1040 x 720) printwindow=True
+action 83 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 84 : sleep 12
+action 85 : shot b20-floor-end
+shot b20-floor-end (1040 x 720) printwindow=True
+still running: True
