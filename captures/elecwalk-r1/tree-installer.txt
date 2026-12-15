@@ -1,0 +1,11 @@
+Window | name="Chai Katha Counter Setup " | id="" | rect=316,292,387x156 | enabled=True
+  Pane | name="Close" | id="1" | rect=643,645,75x23 | enabled=False
+  Pane | name="Cancel" | id="2" | rect=729,645,75x23 | enabled=False
+  Pane | name="Chai Katha Counter 0.1.20 " | id="1256" | rect=327,624,483x13 | enabled=True
+  Pane | name="Chai Katha Counter 0.1.20" | id="1028" | rect=327,624,483x13 | enabled=False
+  Pane | name="" | id="" | rect=319,318,381x127 | enabled=True
+    Pane | name="" | id="1001" | rect=334,414,351x18 | enabled=True
+    Pane | name="" | id="1002" | rect=379,354,306x18 | enabled=True
+    Pane | name="Installing, please wait..." | id="1000" | rect=379,334,306x18 | enabled=True
+    Pane | name="" | id="1025" | rect=334,334,32x32 | enabled=True
+    Pane | name="" | id="1003" | rect=334,380,351x29 | enabled=True
