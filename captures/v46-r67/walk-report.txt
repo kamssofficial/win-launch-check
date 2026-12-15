@@ -1,0 +1,165 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.46.0 product=1.0.46+e9b75b0539c36b92ea999e45c7a1e64b417c006c
+app pid 3468
+app window after 3s: title='Chai Katha Counter 1.0.46' class=Avalonia-9a0550d1-bbb8-44d9-aba0-5371c9de2e76
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot 100-launch
+shot 100-launch (1040 x 720) printwindow=True
+action 2 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 3 : sleep 12
+action 4 : shot 101-order-d1
+shot 101-order-d1 (1040 x 720) printwindow=True
+action 5 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 6 : sleep 2
+action 7 : type Double Cheese
+typed
+action 8 : sleep 2
+action 9 : key ENTER
+key ENTER
+action 10 : sleep 4
+action 11 : shot 102-cart-d1
+shot 102-cart-d1 (1040 x 720) printwindow=True
+action 12 : tap 929 494
+tap window 929,494 -> screen 929,494
+action 13 : sleep 2
+action 14 : type 100
+typed
+action 15 : sleep 3
+action 16 : shot 103-discount-d1
+shot 103-discount-d1 (1040 x 720) printwindow=True
+action 17 : key F1
+key F1
+action 18 : sleep 8
+action 19 : shot 104-saved-d1
+shot 104-saved-d1 (1040 x 720) printwindow=True
+action 20 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 21 : sleep 10
+action 22 : shot 105-floor-d1
+shot 105-floor-d1 (1040 x 720) printwindow=True
+action 23 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 24 : sleep 12
+action 25 : shot 106-reopen-d1
+shot 106-reopen-d1 (1040 x 720) printwindow=True
+action 26 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 27 : sleep 8
+action 28 : tap 275 270
+tap window 275,270 -> screen 275,270
+action 29 : sleep 12
+action 30 : shot 107-order-d2
+shot 107-order-d2 (1040 x 720) printwindow=True
+action 31 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 32 : sleep 2
+action 33 : type Double Cheese
+typed
+action 34 : sleep 2
+action 35 : key ENTER
+key ENTER
+action 36 : sleep 4
+action 37 : tap 929 494
+tap window 929,494 -> screen 929,494
+action 38 : sleep 2
+action 39 : type 100
+typed
+action 40 : sleep 3
+action 41 : tap 500 560
+tap window 500,560 -> screen 500,560
+action 42 : sleep 2
+action 43 : key F1
+key F1
+action 44 : sleep 8
+action 45 : shot 108-saved-d2
+shot 108-saved-d2 (1040 x 720) printwindow=True
+action 46 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 47 : sleep 10
+action 48 : shot 109-floor-d2
+shot 109-floor-d2 (1040 x 720) printwindow=True
+action 49 : tap 275 270
+tap window 275,270 -> screen 275,270
+action 50 : sleep 12
+action 51 : shot 110-reopen-d2
+shot 110-reopen-d2 (1040 x 720) printwindow=True
+action 52 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 53 : sleep 8
+action 54 : tap 445 270
+tap window 445,270 -> screen 445,270
+action 55 : sleep 12
+action 56 : shot 111-order-d3
+shot 111-order-d3 (1040 x 720) printwindow=True
+action 57 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 58 : sleep 2
+action 59 : type Double Cheese
+typed
+action 60 : sleep 2
+action 61 : key ENTER
+key ENTER
+action 62 : sleep 4
+action 63 : tap 929 494
+tap window 929,494 -> screen 929,494
+action 64 : sleep 2
+action 65 : type 200
+typed
+action 66 : sleep 3
+action 67 : shot 112-discount200
+shot 112-discount200 (1040 x 720) printwindow=True
+action 68 : key F1
+key F1
+action 69 : sleep 8
+action 70 : shot 113-saved-d3
+shot 113-saved-d3 (1040 x 720) printwindow=True
+action 71 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 72 : sleep 10
+action 73 : shot 114-floor-d3
+shot 114-floor-d3 (1040 x 720) printwindow=True
+action 74 : tap 616 270
+tap window 616,270 -> screen 616,270
+action 75 : sleep 12
+action 76 : shot 115-order-d4
+shot 115-order-d4 (1040 x 720) printwindow=True
+action 77 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 78 : sleep 2
+action 79 : type Double Cheese
+typed
+action 80 : sleep 2
+action 81 : key ENTER
+key ENTER
+action 82 : sleep 4
+action 83 : key F1
+key F1
+action 84 : sleep 8
+action 85 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 86 : sleep 8
+action 87 : shot 116-floor-d4
+shot 116-floor-d4 (1040 x 720) printwindow=True
+action 88 : tap 616 270
+tap window 616,270 -> screen 616,270
+action 89 : sleep 12
+action 90 : shot 117-reopen-d4
+shot 117-reopen-d4 (1040 x 720) printwindow=True
+action 91 : tap 865 182
+tap window 865,182 -> screen 865,182
+action 92 : sleep 3
+action 93 : shot 118-minus-d4
+shot 118-minus-d4 (1040 x 720) printwindow=True
+action 94 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 95 : sleep 8
+action 96 : shot 119-floor-after-minus-back
+shot 119-floor-after-minus-back (1040 x 720) printwindow=True
+still running: True
