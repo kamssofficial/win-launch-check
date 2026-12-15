@@ -1,0 +1,60 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.49.0 product=1.0.49+88f7bf893de3d87ce6fdffd1f3d2c1ce373acbbb
+app pid 8276
+app window after 2s: title='Chai Katha Counter 1.0.49' class=Avalonia-3cb6a531-12c0-4fa0-b295-e51fcb2e14a3
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot c1-start
+shot c1-start (1040 x 720) printwindow=True
+action 2 : tap 445 270
+tap window 445,270 -> screen 445,270
+action 3 : sleep 14
+action 4 : shot c2-order
+shot c2-order (1040 x 720) printwindow=True
+action 5 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 6 : sleep 2
+action 7 : type Double Cheese
+typed
+action 8 : sleep 3
+action 9 : key ENTER
+key ENTER
+action 10 : sleep 5
+action 11 : shot c3-cart
+shot c3-cart (1040 x 720) printwindow=True
+action 12 : tap 935 444
+tap window 935,444 -> screen 935,444
+action 13 : sleep 2
+action 14 : type 100
+typed
+action 15 : sleep 3
+action 16 : shot c4-typed
+shot c4-typed (1040 x 720) printwindow=True
+action 17 : key TAB
+key TAB
+action 18 : sleep 2
+action 19 : shot c5-after-tab
+shot c5-after-tab (1040 x 720) printwindow=True
+action 20 : sleep 3
+action 21 : shot c6-after-tab-later
+shot c6-after-tab-later (1040 x 720) printwindow=True
+action 22 : key F1
+key F1
+action 23 : sleep 10
+action 24 : shot c7-floor
+shot c7-floor (1040 x 720) printwindow=True
+action 25 : tap 445 270
+tap window 445,270 -> screen 445,270
+action 26 : sleep 14
+action 27 : shot c8-reopen
+shot c8-reopen (1040 x 720) printwindow=True
+action 28 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 29 : sleep 10
+action 30 : shot c9-floor-end
+shot c9-floor-end (1040 x 720) printwindow=True
+still running: True
