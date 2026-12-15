@@ -1,0 +1,84 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.31.0 product=1.0.31+2c57b27917f745b27a481be0ef07f73f72c2eb50
+app pid 3180
+app window after 2s: title='Chai Katha Counter 1.0.31' class=Avalonia-9537a4a8-eda3-4b34-91ec-982b4efc1a70
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 118 394
+tap window 118,394 -> screen 118,394
+action 2 : sleep 3
+action 3 : shot 305-ask
+shot 305-ask (1040 x 720) printwindow=True
+action 4 : sleep 5
+action 5 : shot 306-ask-later
+shot 306-ask-later (1040 x 720) printwindow=True
+action 6 : key ESC
+key ESC
+action 7 : sleep 1
+action 8 : shot 307-after-esc
+shot 307-after-esc (1040 x 720) printwindow=True
+action 9 : tap 52 71
+tap window 52,71 -> screen 52,71
+action 10 : sleep 3
+action 11 : shot 308-floor
+shot 308-floor (1040 x 720) printwindow=True
+action 12 : tap 104 291
+tap window 104,291 -> screen 104,291
+action 13 : sleep 3
+action 14 : shot 309-order
+shot 309-order (1040 x 720) printwindow=True
+action 15 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 16 : sleep 1
+action 17 : type Double Cheese
+typed
+action 18 : sleep 2
+action 19 : shot 310-search
+shot 310-search (1040 x 720) printwindow=True
+action 20 : key ENTER
+key ENTER
+action 21 : sleep 2
+action 22 : key DOWN
+key DOWN
+action 23 : sleep 1
+action 24 : key ENTER
+key ENTER
+action 25 : sleep 2
+action 26 : shot 311-cart-dup
+shot 311-cart-dup (1040 x 720) printwindow=True
+action 27 : key F8
+key F8
+action 28 : sleep 2
+action 29 : shot 312-f8-noprinter
+shot 312-f8-noprinter (1040 x 720) printwindow=True
+action 30 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 31 : sleep 3
+action 32 : shot 313-floor-banner
+shot 313-floor-banner (1040 x 720) printwindow=True
+action 33 : tap 945 151
+tap window 945,151 -> screen 945,151
+action 34 : sleep 3
+action 35 : tap 235 205
+tap window 235,205 -> screen 235,205
+action 36 : sleep 2
+action 37 : shot 314-dropdown
+shot 314-dropdown (1040 x 720) printwindow=True
+action 38 : key DOWN
+key DOWN
+action 39 : sleep 1
+action 40 : key ENTER
+key ENTER
+action 41 : sleep 2
+action 42 : shot 315-printer-set
+shot 315-printer-set (1040 x 720) printwindow=True
+action 43 : tap 52 71
+tap window 52,71 -> screen 52,71
+action 44 : sleep 3
+action 45 : shot 316-floor-docprinter
+shot 316-floor-docprinter (1040 x 720) printwindow=True
+still running: True
