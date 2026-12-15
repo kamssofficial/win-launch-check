@@ -1,0 +1,78 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.25.0 product=1.0.25+eba2aaa57ed6ba478a6e654433f170deb8a9158f
+app pid 4924
+app window after 2s: title='Chai Katha Counter 1.0.25' class=Avalonia-79da0115-b61c-4e90-82cb-76ac479d7f99
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 945 151
+tap window 945,151 -> screen 945,151
+action 2 : sleep 3
+action 3 : shot 210-settings
+shot 210-settings (1040 x 720) printwindow=True
+action 4 : tap 235 134
+tap window 235,134 -> screen 235,134
+action 5 : sleep 1
+action 6 : key DOWN
+key DOWN
+action 7 : sleep 1
+action 8 : key ENTER
+key ENTER
+action 9 : sleep 2
+action 10 : shot 211-billprinter
+shot 211-billprinter (1040 x 720) printwindow=True
+action 11 : tap 89 698
+tap window 89,698 -> screen 89,698
+action 12 : sleep 4
+action 13 : shot 212-testbill
+shot 212-testbill (1040 x 720) printwindow=True
+action 14 : shotdesk 212d-testbill
+action 15 : sleep 2
+action 16 : shot 213-testbill-later
+shot 213-testbill-later (1040 x 720) printwindow=True
+action 17 : key ESC
+key ESC
+action 18 : sleep 1
+action 19 : tap 268 707
+tap window 268,707 -> screen 268,707
+action 20 : sleep 3
+action 21 : shot 214-floor-after-billprinter
+shot 214-floor-after-billprinter (1040 x 720) printwindow=True
+action 22 : tap 104 291
+tap window 104,291 -> screen 104,291
+action 23 : sleep 3
+action 24 : shot 215-order
+shot 215-order (1040 x 720) printwindow=True
+action 25 : tap 320 115
+tap window 320,115 -> screen 320,115
+action 26 : sleep 1
+action 27 : type 60
+typed
+action 28 : sleep 1
+action 29 : key ENTER
+key ENTER
+action 30 : sleep 2
+action 31 : shot 216-added
+shot 216-added (1040 x 720) printwindow=True
+action 32 : tap 919 147
+tap window 919,147 -> screen 919,147
+action 33 : sleep 2
+action 34 : shot 217-plus1
+shot 217-plus1 (1040 x 720) printwindow=True
+action 35 : tap 919 147
+tap window 919,147 -> screen 919,147
+action 36 : sleep 3
+action 37 : shot 218-plus2
+shot 218-plus2 (1040 x 720) printwindow=True
+action 38 : key F8
+key F8
+action 39 : sleep 4
+action 40 : shot 219-f8
+shot 219-f8 (1040 x 720) printwindow=True
+action 41 : sleep 2
+action 42 : shot 220-after
+shot 220-after (1040 x 720) printwindow=True
+still running: True
