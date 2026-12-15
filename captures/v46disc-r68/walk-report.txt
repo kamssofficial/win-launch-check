@@ -1,0 +1,89 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.46.0 product=1.0.46+e9b75b0539c36b92ea999e45c7a1e64b417c006c
+app pid 8608
+app window after 3s: title='Chai Katha Counter 1.0.46' class=Avalonia-e921b414-4242-4b2f-83ef-8fb3a4ab68de
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot a1-start
+shot a1-start (1040 x 720) printwindow=True
+action 2 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 3 : sleep 14
+action 4 : shot a2-order
+shot a2-order (1040 x 720) printwindow=True
+action 5 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 6 : sleep 2
+action 7 : type Double Cheese
+typed
+action 8 : sleep 3
+action 9 : key ENTER
+key ENTER
+action 10 : sleep 5
+action 11 : shot a3-cart
+shot a3-cart (1040 x 720) printwindow=True
+action 12 : tap 935 444
+tap window 935,444 -> screen 935,444
+action 13 : sleep 2
+action 14 : type 100
+typed
+action 15 : sleep 3
+action 16 : shot a4-discount
+shot a4-discount (1040 x 720) printwindow=True
+action 17 : key F1
+key F1
+action 18 : sleep 10
+action 19 : shot a5-saved
+shot a5-saved (1040 x 720) printwindow=True
+action 20 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 21 : sleep 12
+action 22 : shot a6-floor
+shot a6-floor (1040 x 720) printwindow=True
+action 23 : tap 104 270
+tap window 104,270 -> screen 104,270
+action 24 : sleep 14
+action 25 : shot a7-reopen
+shot a7-reopen (1040 x 720) printwindow=True
+action 26 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 27 : sleep 10
+action 28 : tap 275 270
+tap window 275,270 -> screen 275,270
+action 29 : sleep 14
+action 30 : shot a8-order-d2
+shot a8-order-d2 (1040 x 720) printwindow=True
+action 31 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 32 : sleep 2
+action 33 : type Double Cheese
+typed
+action 34 : sleep 3
+action 35 : key ENTER
+key ENTER
+action 36 : sleep 5
+action 37 : shot a9-cart-d2
+shot a9-cart-d2 (1040 x 720) printwindow=True
+action 38 : tap 935 444
+tap window 935,444 -> screen 935,444
+action 39 : sleep 2
+action 40 : type 200
+typed
+action 41 : sleep 3
+action 42 : shot a10-discount200
+shot a10-discount200 (1040 x 720) printwindow=True
+action 43 : key F1
+key F1
+action 44 : sleep 10
+action 45 : shot a11-after-save200
+shot a11-after-save200 (1040 x 720) printwindow=True
+action 46 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 47 : sleep 12
+action 48 : shot a12-floor-d2
+shot a12-floor-d2 (1040 x 720) printwindow=True
+still running: True
