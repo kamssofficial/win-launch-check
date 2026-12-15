@@ -1,0 +1,95 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.25.0 product=1.0.25+eba2aaa57ed6ba478a6e654433f170deb8a9158f
+app pid 2384
+app window after 2s: title='Chai Katha Counter 1.0.25' class=Avalonia-a9be07bb-f925-460e-a0f0-f7623b2437d4
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot 250-floor-before
+shot 250-floor-before (1040 x 720) printwindow=True
+action 2 : wheelat 500 400 -300
+wheelat window 500,400 delta -300
+action 3 : sleep 1
+action 4 : shot 251-floor-wheel1
+shot 251-floor-wheel1 (1040 x 720) printwindow=True
+action 5 : wheelat 500 400 -300
+wheelat window 500,400 delta -300
+action 6 : sleep 1
+action 7 : shot 252-floor-wheel2
+shot 252-floor-wheel2 (1040 x 720) printwindow=True
+action 8 : key PAGEDOWN
+key PAGEDOWN
+action 9 : sleep 1
+action 10 : shot 253-floor-pgdn
+shot 253-floor-pgdn (1040 x 720) printwindow=True
+action 11 : tap 812 71
+tap window 812,71 -> screen 812,71
+action 12 : sleep 1
+action 13 : type D25
+typed
+action 14 : sleep 1
+action 15 : key ENTER
+key ENTER
+action 16 : sleep 3
+action 17 : shot 254-d25-by-number
+shot 254-d25-by-number (1040 x 720) printwindow=True
+action 18 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 19 : sleep 3
+action 20 : shot 255-floor
+shot 255-floor (1040 x 720) printwindow=True
+action 21 : tap 104 291
+tap window 104,291 -> screen 104,291
+action 22 : sleep 3
+action 23 : shot 256-order
+shot 256-order (1040 x 720) printwindow=True
+action 24 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 25 : sleep 1
+action 26 : type 60
+typed
+action 27 : sleep 1
+action 28 : key ENTER
+key ENTER
+action 29 : sleep 2
+action 30 : shot 257-added
+shot 257-added (1040 x 720) printwindow=True
+action 31 : tap 919 183
+tap window 919,183 -> screen 919,183
+action 32 : sleep 3
+action 33 : shot 258-plus1
+shot 258-plus1 (1040 x 720) printwindow=True
+action 34 : tap 919 183
+tap window 919,183 -> screen 919,183
+action 35 : sleep 3
+action 36 : shot 259-plus2
+shot 259-plus2 (1040 x 720) printwindow=True
+action 37 : key F8
+key F8
+action 38 : sleep 4
+action 39 : shot 260-f8-noprinter
+shot 260-f8-noprinter (1040 x 720) printwindow=True
+action 40 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 41 : sleep 3
+action 42 : shot 261-floor-after-f8
+shot 261-floor-after-f8 (1040 x 720) printwindow=True
+action 43 : tap 104 291
+tap window 104,291 -> screen 104,291
+action 44 : sleep 3
+action 45 : shot 262-reopen
+shot 262-reopen (1040 x 720) printwindow=True
+action 46 : wheelat 300 500 -300
+wheelat window 300,500 delta -300
+action 47 : sleep 1
+action 48 : shot 263-menu-wheel1
+shot 263-menu-wheel1 (1040 x 720) printwindow=True
+action 49 : wheelat 300 500 -300
+wheelat window 300,500 delta -300
+action 50 : sleep 1
+action 51 : shot 264-menu-wheel2
+shot 264-menu-wheel2 (1040 x 720) printwindow=True
+still running: True
