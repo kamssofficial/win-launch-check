@@ -1,0 +1,44 @@
+launching: C:\Users\runneradmin\AppData\Local\Programs\chai-katha-counter\Chai Katha Counter.exe file=0.1.20 product=0.1.20.0
+reusing running app window: pid=7684 class=Chrome_WidgetWin_1 title='Chai Katha Counter v0.1.20'
+desktop: 1024x768
+client area: 1024x697
+shot 01-first-launch (1040 x 736) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 736) printwindow=True
+action 1 : shot 100-launch
+shot 100-launch (1040 x 736) printwindow=True
+action 2 : clickxy 520 419
+clickxy 520,419
+action 3 : sleep 1
+action 4 : clickxy 520 419
+clickxy 520,419
+action 5 : sleep 8
+action 6 : clickxy 106 198
+clickxy 106,198
+action 7 : sleep 1
+action 8 : clickxy 106 198
+clickxy 106,198
+action 9 : sleep 12
+action 10 : shot 101-order
+shot 101-order (1040 x 736) printwindow=True
+action 11 : clickxy 300 517
+clickxy 300,517
+action 12 : sleep 2
+action 13 : clickxy 300 517
+clickxy 300,517
+action 14 : sleep 5
+action 15 : shot 102-cart
+shot 102-cart (1040 x 736) printwindow=True
+action 16 : clickxy 325 126
+clickxy 325,126
+action 17 : sleep 1
+action 18 : type Double
+typed
+action 19 : sleep 4
+action 20 : shot 103-search
+shot 103-search (1040 x 736) printwindow=True
+action 21 : key ENTER
+key ENTER
+action 22 : sleep 3
+action 23 : shot 104-after-enter
+shot 104-after-enter (1040 x 736) printwindow=True
