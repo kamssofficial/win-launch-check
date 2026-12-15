@@ -1,0 +1,18 @@
+exe: C:\Users\runneradmin\AppData\Local\Programs\chai-katha-counter\Chai Katha Counter.exe
+file version: 0.1.20 product version: 0.1.20.0
+started pid 1144
+window appeared after 3s from pid 1144
+launcher exited=False exitcode=running
+app process tree: 1144,5164,5696,8976
+all visible top-level windows:
+pid=1144 title='Chai Katha Counter v0.1.20'
+pid=2344 title='C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+pid=1384 title='System Properties'
+pid=8064 title='Program Manager'
+window title: 'Chai Katha Counter v0.1.20' pid=1144
+window rect: 0,0 -> 1024,768
+capturing 1024x768 at 0,0
+saved D:\a\_temp\counter-window.png
+saved D:\a\_temp\counter-window-later.png
+saved D:\a\_temp\desktop.png
+RESULT: window 'Chai Katha Counter v0.1.20' from Chai Katha Counter.exe
