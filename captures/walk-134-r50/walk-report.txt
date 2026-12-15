@@ -1,0 +1,67 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.34.0 product=1.0.34+ab31cb8961db63ec23b264c3c7ec86b18dc17585
+app pid 6912
+app window after 2s: title='Chai Katha Counter 1.0.34' class=Avalonia-5f45e24f-e0aa-47c3-b858-cba53f5be895
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 973 71
+tap window 973,71 -> screen 973,71
+action 2 : sleep 3
+action 3 : tap 236 207
+tap window 236,207 -> screen 236,207
+action 4 : sleep 2
+action 5 : shot 460-dropdown
+shot 460-dropdown (1040 x 720) printwindow=True
+action 6 : key DOWN
+key DOWN
+action 7 : sleep 1
+action 8 : key ENTER
+key ENTER
+action 9 : sleep 2
+action 10 : shot 461-printer-set
+shot 461-printer-set (1040 x 720) printwindow=True
+action 11 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 12 : sleep 3
+action 13 : shot 462-floor-docprinter
+shot 462-floor-docprinter (1040 x 720) printwindow=True
+action 14 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 15 : sleep 1
+action 16 : type 1
+typed
+action 17 : sleep 1
+action 18 : key ENTER
+key ENTER
+action 19 : sleep 3
+action 20 : shot 463-order-d1
+shot 463-order-d1 (1040 x 720) printwindow=True
+action 21 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 22 : sleep 1
+action 23 : type Double Cheese
+typed
+action 24 : sleep 1
+action 25 : key ENTER
+key ENTER
+action 26 : sleep 2
+action 27 : shot 464-cart-1
+shot 464-cart-1 (1040 x 720) printwindow=True
+action 28 : key F8
+key F8
+action 29 : sleep 3
+action 30 : shot 465-f8-docprinter
+shot 465-f8-docprinter (1040 x 720) printwindow=True
+action 31 : sleep 5
+action 32 : shot 466-after-print
+shot 466-after-print (1040 x 720) printwindow=True
+action 33 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 34 : sleep 3
+action 35 : shot 467-floor-after-print
+shot 467-floor-after-print (1040 x 720) printwindow=True
+still running: True
