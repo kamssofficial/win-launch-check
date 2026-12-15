@@ -1,0 +1,7 @@
+launching: C:\Users\runneradmin\AppData\Local\Programs\chai-katha-counter\Chai Katha Counter.exe file=0.1.20 product=0.1.20.0
+app pid 5680
+app exited early code 0
+no app window on the launched pid; all visible windows:
+pid=5984 class=Chrome_WidgetWin_1 title='Chai Katha Counter v0.1.20'
+pid=8732 class=CASCADIA_HOSTING_WINDOW_CLASS title='C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+pid=3224 class=Progman title='Program Manager'
