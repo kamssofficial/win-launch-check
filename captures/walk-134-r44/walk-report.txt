@@ -1,0 +1,47 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.34.0 product=1.0.34+ab31cb8961db63ec23b264c3c7ec86b18dc17585
+app pid 8776
+app window after 3s: title='Chai Katha Counter 1.0.34' class=Avalonia-602f1b8a-8da7-4ba5-84d5-5aa18d458db5
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : shot 400-floor
+shot 400-floor (1040 x 720) printwindow=True
+action 2 : wheelat 500 400 -600
+wheelat window 500,400 delta -600
+action 3 : sleep 2
+action 4 : shot 401-floor-wheel
+shot 401-floor-wheel (1040 x 720) printwindow=True
+action 5 : tap 875 71
+tap window 875,71 -> screen 875,71
+action 6 : sleep 4
+action 7 : shot 402-settings
+shot 402-settings (1040 x 720) printwindow=True
+action 8 : sleep 6
+action 9 : shot 403-settings-later
+shot 403-settings-later (1040 x 720) printwindow=True
+action 10 : tap 52 71
+tap window 52,71 -> screen 52,71
+action 11 : sleep 3
+action 12 : tap 720 71
+tap window 720,71 -> screen 720,71
+action 13 : sleep 4
+action 14 : shot 404-stock
+shot 404-stock (1040 x 720) printwindow=True
+action 15 : tap 52 71
+tap window 52,71 -> screen 52,71
+action 16 : sleep 3
+action 17 : tap 795 71
+tap window 795,71 -> screen 795,71
+action 18 : sleep 4
+action 19 : shot 405-ledger
+shot 405-ledger (1040 x 720) printwindow=True
+action 20 : tap 52 71
+tap window 52,71 -> screen 52,71
+action 21 : sleep 3
+action 22 : shot 406-floor-again
+shot 406-floor-again (1040 x 720) printwindow=True
+still running: True
