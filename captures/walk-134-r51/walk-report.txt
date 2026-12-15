@@ -1,0 +1,75 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.34.0 product=1.0.34+ab31cb8961db63ec23b264c3c7ec86b18dc17585
+app pid 7864
+app window after 2s: title='Chai Katha Counter 1.0.34' class=Avalonia-312a889c-1173-44e2-b0d9-10a72296ac1a
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 973 71
+tap window 973,71 -> screen 973,71
+action 2 : sleep 8
+action 3 : shot 470-settings
+shot 470-settings (1040 x 720) printwindow=True
+action 4 : tap 236 207
+tap window 236,207 -> screen 236,207
+action 5 : sleep 3
+action 6 : shot 471-combo
+shot 471-combo (1040 x 720) printwindow=True
+action 7 : key DOWN
+key DOWN
+action 8 : sleep 1
+action 9 : key ENTER
+key ENTER
+action 10 : sleep 3
+action 11 : shot 472-printer-set
+shot 472-printer-set (1040 x 720) printwindow=True
+action 12 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 13 : sleep 4
+action 14 : shot 473-floor-banner
+shot 473-floor-banner (1040 x 720) printwindow=True
+action 15 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 16 : sleep 1
+action 17 : type 1
+typed
+action 18 : sleep 1
+action 19 : key ENTER
+key ENTER
+action 20 : sleep 4
+action 21 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 22 : sleep 1
+action 23 : type Double Cheese
+typed
+action 24 : sleep 1
+action 25 : key ENTER
+key ENTER
+action 26 : sleep 2
+action 27 : shot 474-cart
+shot 474-cart (1040 x 720) printwindow=True
+action 28 : tap 929 494
+tap window 929,494 -> screen 929,494
+action 29 : sleep 1
+action 30 : type 10
+typed
+action 31 : sleep 2
+action 32 : shot 475-discount
+shot 475-discount (1040 x 720) printwindow=True
+action 33 : key F8
+key F8
+action 34 : sleep 2
+action 35 : shot 476-f8
+shot 476-f8 (1040 x 720) printwindow=True
+action 36 : sleep 5
+action 37 : shot 477-after
+shot 477-after (1040 x 720) printwindow=True
+action 38 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 39 : sleep 4
+action 40 : shot 478-floor-states
+shot 478-floor-states (1040 x 720) printwindow=True
+still running: True
