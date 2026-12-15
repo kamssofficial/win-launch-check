@@ -1,0 +1,86 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.38.0 product=1.0.38+e6dea0fd4a2281422705f57fd66de75067bf1dd8
+app pid 2096
+app window after 2s: title='Chai Katha Counter 1.0.38' class=Avalonia-ce0a1d2c-ede2-48ca-972c-cc194db6d092
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 2 : sleep 3
+action 3 : type 1
+typed
+action 4 : sleep 3
+action 5 : key ENTER
+key ENTER
+action 6 : sleep 25
+action 7 : shot 1200-order
+shot 1200-order (1040 x 720) printwindow=True
+action 8 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 9 : sleep 3
+action 10 : type Double Cheese
+typed
+action 11 : sleep 3
+action 12 : key ENTER
+key ENTER
+action 13 : sleep 5
+action 14 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 15 : sleep 2
+action 16 : type Veg
+typed
+action 17 : sleep 3
+action 18 : key ENTER
+key ENTER
+action 19 : sleep 5
+action 20 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 21 : sleep 2
+action 22 : type Zinger
+typed
+action 23 : sleep 3
+action 24 : key ENTER
+key ENTER
+action 25 : sleep 5
+action 26 : shot 1201-three-lines
+shot 1201-three-lines (1040 x 720) printwindow=True
+action 27 : key DOWN
+key DOWN
+action 28 : sleep 3
+action 29 : shot 1202-keydown
+shot 1202-keydown (1040 x 720) printwindow=True
+action 30 : key F1
+key F1
+action 31 : sleep 14
+action 32 : shot 1203-tiles-mixed
+shot 1203-tiles-mixed (1040 x 720) printwindow=True
+action 33 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 34 : sleep 3
+action 35 : type 2
+typed
+action 36 : sleep 3
+action 37 : key ENTER
+key ENTER
+action 38 : sleep 25
+action 39 : shot 1204-d2
+shot 1204-d2 (1040 x 720) printwindow=True
+action 40 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 41 : sleep 3
+action 42 : type 7up
+typed
+action 43 : sleep 3
+action 44 : key ENTER
+key ENTER
+action 45 : sleep 5
+action 46 : key F1
+key F1
+action 47 : sleep 14
+action 48 : shot 1205-tiles-two-drafts
+shot 1205-tiles-two-drafts (1040 x 720) printwindow=True
+still running: True
