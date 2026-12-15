@@ -1,0 +1,72 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.25.0 product=1.0.25+eba2aaa57ed6ba478a6e654433f170deb8a9158f
+app pid 7684
+app window after 3s: title='Chai Katha Counter 1.0.25' class=Avalonia-8a6595ed-1592-4b91-969e-dd9398c5092f
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 945 151
+tap window 945,151 -> screen 945,151
+action 2 : sleep 3
+action 3 : tap 235 134
+tap window 235,134 -> screen 235,134
+action 4 : sleep 1
+action 5 : key DOWN
+key DOWN
+action 6 : sleep 1
+action 7 : key ENTER
+key ENTER
+action 8 : sleep 2
+action 9 : shot 230-billprinter-set
+shot 230-billprinter-set (1040 x 720) printwindow=True
+action 10 : tap 268 707
+tap window 268,707 -> screen 268,707
+action 11 : sleep 3
+action 12 : shot 231-floor-banner
+shot 231-floor-banner (1040 x 720) printwindow=True
+action 13 : tap 104 291
+tap window 104,291 -> screen 104,291
+action 14 : sleep 3
+action 15 : shot 232-order
+shot 232-order (1040 x 720) printwindow=True
+action 16 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 17 : sleep 1
+action 18 : type 60
+typed
+action 19 : sleep 1
+action 20 : shot 233-typed
+shot 233-typed (1040 x 720) printwindow=True
+action 21 : key ENTER
+key ENTER
+action 22 : sleep 2
+action 23 : shot 234-added
+shot 234-added (1040 x 720) printwindow=True
+action 24 : tap 919 147
+tap window 919,147 -> screen 919,147
+action 25 : sleep 2
+action 26 : shot 235-plus1
+shot 235-plus1 (1040 x 720) printwindow=True
+action 27 : tap 919 147
+tap window 919,147 -> screen 919,147
+action 28 : sleep 3
+action 29 : shot 236-plus2
+shot 236-plus2 (1040 x 720) printwindow=True
+action 30 : key F8
+key F8
+action 31 : sleep 4
+action 32 : shot 237-f8-docprinter
+shot 237-f8-docprinter (1040 x 720) printwindow=True
+action 33 : shotdesk 237d-desk
+action 34 : sleep 2
+action 35 : shot 238-after
+shot 238-after (1040 x 720) printwindow=True
+action 36 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 37 : sleep 3
+action 38 : shot 239-floor-after-f8
+shot 239-floor-after-f8 (1040 x 720) printwindow=True
+still running: True
