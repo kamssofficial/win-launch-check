@@ -1,0 +1,90 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.38.0 product=1.0.38+e6dea0fd4a2281422705f57fd66de75067bf1dd8
+app pid 6348
+app window after 2s: title='Chai Katha Counter 1.0.38' class=Avalonia-187f6095-1fd8-44b4-97cb-447ef6ba846b
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 973 71
+tap window 973,71 -> screen 973,71
+action 2 : sleep 35
+action 3 : shot 540-settings
+shot 540-settings (1040 x 720) printwindow=True
+action 4 : tap 236 207
+tap window 236,207 -> screen 236,207
+action 5 : sleep 5
+action 6 : shot 541-combo
+shot 541-combo (1040 x 720) printwindow=True
+action 7 : tap 411 207
+tap window 411,207 -> screen 411,207
+action 8 : sleep 6
+action 9 : shot 542-combo-open
+shot 542-combo-open (1040 x 720) printwindow=True
+action 10 : key DOWN
+key DOWN
+action 11 : sleep 3
+action 12 : key ENTER
+key ENTER
+action 13 : sleep 6
+action 14 : shot 543-bill-set
+shot 543-bill-set (1040 x 720) printwindow=True
+action 15 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 16 : sleep 30
+action 17 : shot 544-floor-nobanner
+shot 544-floor-nobanner (1040 x 720) printwindow=True
+action 18 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 19 : sleep 3
+action 20 : type 1
+typed
+action 21 : sleep 3
+action 22 : key ENTER
+key ENTER
+action 23 : sleep 25
+action 24 : shot 545-order
+shot 545-order (1040 x 720) printwindow=True
+action 25 : tap 320 147
+tap window 320,147 -> screen 320,147
+action 26 : sleep 3
+action 27 : type Double Cheese
+typed
+action 28 : sleep 3
+action 29 : key ENTER
+key ENTER
+action 30 : sleep 6
+action 31 : shot 546-cart
+shot 546-cart (1040 x 720) printwindow=True
+action 32 : tap 929 494
+tap window 929,494 -> screen 929,494
+action 33 : sleep 3
+action 34 : type 100
+typed
+action 35 : sleep 4
+action 36 : shot 547-discount
+shot 547-discount (1040 x 720) printwindow=True
+action 37 : key F1
+key F1
+action 38 : sleep 12
+action 39 : shot 548-tile-after-save
+shot 548-tile-after-save (1040 x 720) printwindow=True
+action 40 : tap 575 71
+tap window 575,71 -> screen 575,71
+action 41 : sleep 3
+action 42 : type 1
+typed
+action 43 : sleep 3
+action 44 : key ENTER
+key ENTER
+action 45 : sleep 25
+action 46 : shot 549-reopened
+shot 549-reopened (1040 x 720) printwindow=True
+action 47 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 48 : sleep 20
+action 49 : shot 550-tile-reopened
+shot 550-tile-reopened (1040 x 720) printwindow=True
+still running: True
