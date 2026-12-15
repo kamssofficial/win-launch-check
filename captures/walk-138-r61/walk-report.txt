@@ -1,0 +1,79 @@
+launching: D:\a\_temp\app\ChaiKathaCounter.exe file=1.0.38.0 product=1.0.38+e6dea0fd4a2281422705f57fd66de75067bf1dd8
+app pid 8752
+app window after 3s: title='Chai Katha Counter 1.0.38' class=Avalonia-1ca80943-e8a1-40f0-92dd-e03e39b03e77
+desktop: 1024x768
+client area: 1024x689
+window rect: 0,0 -> 1040,728
+pinned window: 0,0 -> 1040,720 client 1024x681
+shot 01-first-launch (1040 x 720) printwindow=True
+uia tree skipped for the app window: it hangs on Avalonia
+shot 02-first-launch-later (1040 x 720) printwindow=True
+action 1 : tap 715 71
+tap window 715,71 -> screen 715,71
+action 2 : sleep 25
+action 3 : tap 327 520
+tap window 327,520 -> screen 327,520
+action 4 : sleep 20
+action 5 : shot 1000-settings
+shot 1000-settings (1040 x 720) printwindow=True
+action 6 : wheelat 500 400 -5
+wheelat window 500,400 delta -5
+action 7 : sleep 4
+action 8 : shot 1001-wheel1
+shot 1001-wheel1 (1040 x 720) printwindow=True
+action 9 : wheelat 500 400 -5
+wheelat window 500,400 delta -5
+action 10 : sleep 4
+action 11 : shot 1002-wheel2
+shot 1002-wheel2 (1040 x 720) printwindow=True
+action 12 : key TAB
+key TAB
+action 13 : sleep 1
+action 14 : key TAB
+key TAB
+action 15 : sleep 1
+action 16 : key TAB
+key TAB
+action 17 : sleep 1
+action 18 : key TAB
+key TAB
+action 19 : sleep 1
+action 20 : key TAB
+key TAB
+action 21 : sleep 1
+action 22 : key TAB
+key TAB
+action 23 : sleep 1
+action 24 : key TAB
+key TAB
+action 25 : sleep 1
+action 26 : key TAB
+key TAB
+action 27 : sleep 1
+action 28 : key TAB
+key TAB
+action 29 : sleep 1
+action 30 : key TAB
+key TAB
+action 31 : sleep 2
+action 32 : shot 1003-tab10
+shot 1003-tab10 (1040 x 720) printwindow=True
+action 33 : key ENTER
+key ENTER
+action 34 : sleep 15
+action 35 : shot 1004-open
+shot 1004-open (1040 x 720) printwindow=True
+action 36 : tap 47 71
+tap window 47,71 -> screen 47,71
+action 37 : sleep 12
+action 38 : tap 717 340
+tap window 717,340 -> screen 717,340
+action 39 : sleep 18
+action 40 : shot 1005-items
+shot 1005-items (1040 x 720) printwindow=True
+action 41 : tap 533 143
+tap window 533,143 -> screen 533,143
+action 42 : sleep 15
+action 43 : shot 1006-add-item
+shot 1006-add-item (1040 x 720) printwindow=True
+still running: True
